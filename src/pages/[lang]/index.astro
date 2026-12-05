@@ -209,7 +209,6 @@ experimental_bearer_token = "{lang === 'zh' ? 'sk-你的API令牌' : 'sk-your-ke
                       <p set:html={L('把 <code>sk-你的API令牌</code> 改成你在上方「获取 API 密钥」里生成的令牌。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above.')} />
                       </div>
                     <div class="cfg-used-only" hidden>
-                      <p><b>{L('2. 修改已有配置', '2. Update the existing config')}</b></p>
                       <p set:html={L('打开配置目录：', 'Open the config folder:')} />
                       <pre><code>start "" "%USERPROFILE%\.codex"</code></pre>
                       <p>{L('打开 config.toml：', 'Open config.toml:')}</p>
@@ -263,7 +262,6 @@ requires_openai_auth = false
 experimental_bearer_token = "{lang === 'zh' ? 'sk-你的API令牌' : 'sk-your-key'}"</code></pre>
                       </div>
                     <div class="cfg-used-only" hidden>
-                      <p><b>{L('2. 修改已有配置', '2. Update the existing config')}</b></p>
                       <p set:html={L('打开配置目录：', 'Open the config folder:')} />
                       <pre><code>mkdir -p "$HOME/.codex" && open -e "$HOME/.codex/config.toml"   # macOS
 mkdir -p "$HOME/.codex" && xdg-open "$HOME/.codex/config.toml"  # Linux</code></pre>
@@ -342,7 +340,6 @@ model_reasoning_effort = "high"</code></pre>
                       <p set:html={L('把 <code>sk-你的API令牌</code> 改成你在上方「获取 API 密钥」里生成的令牌。<code>models</code> 里可换成模型广场的其他文本模型。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above. Swap <code>models</code> entries for any text model listed in the Model Gallery.')} />
                       </div>
                     <div class="cfg-used-only" hidden>
-                      <p><b>{L('2. 修改已有配置', '2. Update the existing config')}</b></p>
                       <p set:html={L('打开配置目录：', 'Open the config folder:')} />
                       <pre><code>start "" "%USERPROFILE%\.config\opencode"</code></pre>
                       <p>{L('打开 opencode.json：', 'Open opencode.json:')}</p>
@@ -426,7 +423,6 @@ xdg-open "$HOME/.config/opencode/opencode.json"  # Linux</code></pre>
                       <p set:html={L('把 <code>sk-你的API令牌</code> 改成你在上方「获取 API 密钥」里生成的令牌，保存后关闭。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above, then save and close.')} />
                       </div>
                     <div class="cfg-used-only" hidden>
-                      <p><b>{L('2. 修改已有配置', '2. Update the existing config')}</b></p>
                       <p set:html={L('打开配置目录：', 'Open the config folder:')} />
                       <pre><code>open -e "$HOME/.config/opencode/opencode.json"   # macOS
 xdg-open "$HOME/.config/opencode/opencode.json"  # Linux</code></pre>
