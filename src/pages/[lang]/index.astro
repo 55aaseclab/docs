@@ -188,6 +188,8 @@ const T = {
                       <pre><code>npm i -g @openai/codex@latest</code></pre>
                       <p set:html={L('④ 关掉窗口，重新按 <code>Win + R</code> → <code>cmd</code> → 回车，输入 <code>codex --version</code>，显示版本号即成功：', '④ Close it, reopen (Win + R → cmd → Enter), type <code>codex --version</code> — a version number means success:')} />
                       <pre><code>codex --version</code></pre>
+                      <p set:html={L('⑤ 若显示 <code>missing optional dependency</code>，运行：', '⑤ If it reports <code>missing optional dependency</code>, run:')} />
+                      <pre><code>npm i -g @openai/codex-win32-x64</code></pre>
                       </div>
                     <div class="cfg-new-only">
                       <p><b>{L('2. 写入配置', '2. Configure')}</b></p>
@@ -197,7 +199,6 @@ const T = {
                       <pre><code>model_provider = "llm.55aaseclab"
 model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
-disable_response_storage = true
 
 [model_providers."llm.55aaseclab"]
 name = "llm.55aaseclab"
@@ -222,8 +223,7 @@ experimental_bearer_token = "{lang === 'zh' ? 'sk-你的API令牌' : 'sk-your-ke
                       <p>{L('第二步：文件顶部改为（已有就改值，没有就加一行）：', 'Step 2: at the top of the file, set the following (edit these lines if present, add them if not):')}</p>
                       <pre><code>model_provider = "llm.55aaseclab"
 model = "gpt-6.2-sol"
-model_reasoning_effort = "high"
-disable_response_storage = true</code></pre>
+model_reasoning_effort = "high"</code></pre>
                       <p set:html={L('把 <code>sk-你的API令牌</code> 改成你在上方「获取 API 密钥」里生成的令牌，保存后关闭。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above, then save and close.')} />
                     </div>
                     <p><b>{L('3. 验证', '3. Verify')}</b></p>
@@ -254,7 +254,6 @@ mkdir -p "$HOME/.codex" && xdg-open "$HOME/.codex/config.toml"  # Linux</code></
                       <pre><code>model_provider = "llm.55aaseclab"
 model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
-disable_response_storage = true
 
 [model_providers."llm.55aaseclab"]
 name = "llm.55aaseclab"
@@ -279,8 +278,7 @@ experimental_bearer_token = "{lang === 'zh' ? 'sk-你的API令牌' : 'sk-your-ke
                       <p>{L('第二步：文件顶部改为（已有就改值，没有就加一行）：', 'Step 2: at the top of the file, set the following (edit these lines if present, add them if not):')}</p>
                       <pre><code>model_provider = "llm.55aaseclab"
 model = "gpt-6.2-sol"
-model_reasoning_effort = "high"
-disable_response_storage = true</code></pre>
+model_reasoning_effort = "high"</code></pre>
                       <p set:html={L('把 <code>sk-你的API令牌</code> 改成你在上方「获取 API 密钥」里生成的令牌，保存后关闭。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above, then save and close.')} />
                     </div>
                     <p><b>{L('3. 验证', '3. Verify')}</b></p>
