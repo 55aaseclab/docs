@@ -489,10 +489,10 @@ xdg-open "$HOME/.config/opencode/opencode.json"  # Linux</code></pre>
                       <p set:html={L('把 <code>sk-你的API令牌</code> 改成你在上方「获取 API 密钥」里生成的令牌。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above.')} />
                       </div>
                     <div class="cfg-used-only" hidden>
-                      <p>{L('打开配置目录：', 'Open the config folder:')}</p>
+                      <p><b>{L('1. 打开配置目录', '1. Open the config folder')}</b></p>
                       <pre><code>start "" "%USERPROFILE%\.claude"</code></pre>
-                      <p set:html={L('打开 <code>settings.json</code>：', 'Open <code>settings.json</code>:')} />
-                      <p>{L('第一步：把文件内容替换为下面整段（已有就只改令牌一行）：', 'Step 1: replace the file content with the block below (or just update the token line):')}</p>
+                      <p><b>{L('2. 修改 settings.json', '2. Edit settings.json')}</b></p>
+                      <p>{L('把文件内容替换为下面整段（已有就只改令牌一行）：', 'Replace the file content with the block below (or just update the token line):')}</p>
                       <pre><code set:html={L('{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-你的API令牌",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}', '{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-your-key",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}')} /></pre>
                       <p set:html={L('把 <code>sk-你的API令牌</code> 改成你在上方「获取 API 密钥」里生成的令牌，保存后关闭。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above, then save and close.')} />
                     </div>
@@ -522,11 +522,11 @@ mkdir -p "$HOME/.claude" && xdg-open "$HOME/.claude/settings.json"  # Linux</cod
                       <pre><code set:html={L('{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-你的API令牌",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}', '{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-your-key",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}')} /></pre>
                     </div>
                     <div class="cfg-used-only" hidden>
-                      <p>{L('打开配置目录：', 'Open the config folder:')}</p>
+                      <p><b>{L('1. 打开配置目录', '1. Open the config folder')}</b></p>
                       <pre><code>mkdir -p "$HOME/.claude" && open -e "$HOME/.claude/settings.json"   # macOS
 mkdir -p "$HOME/.claude" && xdg-open "$HOME/.claude/settings.json"  # Linux</code></pre>
-                      <p set:html={L('打开 <code>settings.json</code>：', 'Open <code>settings.json</code>:')} />
-                      <p>{L('第一步：把文件内容替换为下面整段（已有就只改令牌一行）：', 'Step 1: replace the file content with the block below (or just update the token line):')}</p>
+                      <p><b>{L('2. 修改 settings.json', '2. Edit settings.json')}</b></p>
+                      <p>{L('把文件内容替换为下面整段（已有就只改令牌一行）：', 'Replace the file content with the block below (or just update the token line):')}</p>
                       <pre><code set:html={L('{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-你的API令牌",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}', '{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-your-key",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}')} /></pre>
                       <p set:html={L('把 <code>sk-你的API令牌</code> 改成你在上方「获取 API 密钥」里生成的令牌，保存后关闭。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above, then save and close.')} />
                     </div>
