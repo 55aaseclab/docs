@@ -181,10 +181,12 @@ const T = {
                   <div class="harness-panel active" id="harness-codex">
                                         <div class="os-panel active" id="os-win">
                       <div class="cfg-install">
-                      <p><b>{L('1. 安装 Codex', '1. Install Codex')}</b></p>
-                      <p set:html={L('前置：先安装 <b>Node.js</b>（<a href="https://nodejs.org/zh-cn/download">nodejs.org</a> 下载 LTS 安装包一路下一步，或管理员 PowerShell 运行 <code>winget install OpenJS.NodeJS.LTS</code>），装完<b>重开命令行</b>。然后按 <code>Win + R</code>，输入 <code>cmd</code> 回车打开命令行，运行：', 'Prerequisite: install <b>Node.js</b> first (<a href="https://nodejs.org/en/download">nodejs.org</a> LTS installer, or in admin PowerShell run <code>winget install OpenJS.NodeJS.LTS</code>), then reopen the terminal. Press <code>Win + R</code>, type <code>cmd</code> and hit Enter, then run:')} />
+                      <p><b>{L('1. 安装 Codex（共 4 步）', '1. Install Codex (4 steps)')}</b></p>
+                      <p set:html={L('① 打开 <a href="https://nodejs.org/zh-cn/download">nodejs.org/zh-cn/download</a>，点击「LTS」绿色按钮下载，双击下载的文件，一路点「下一步」直到安装完成。', '① Open <a href="https://nodejs.org/en/download">nodejs.org/en/download</a>, click the green LTS button to download, double-click the downloaded file and keep clicking Next until installed.')} />
+                      <p set:html={L('② 按键盘上的 <code>Win + R</code>，输入 <code>cmd</code>，按回车，会弹出一个黑色窗口。', '② Press <code>Win + R</code> on the keyboard, type <code>cmd</code> and hit Enter — a black window opens.')} />
+                      <p set:html={L('③ 在黑色窗口里输入下面的命令并按回车，等待安装完成：', '③ In the black window, type the command below and hit Enter, then wait for it to finish:')} />
                       <pre><code>npm i -g @openai/codex@latest</code></pre>
-                      <p set:html={L('安装完成后<b>关闭命令行窗口重新打开</b>，验证：', 'After install, <b>close and reopen the terminal</b>, then verify:')} />
+                      <p set:html={L('④ 关掉黑色窗口，重新按 <code>Win + R</code> → 输入 <code>cmd</code> → 回车，打开一个新的，输入 <code>codex --version</code>，显示版本号就是装好了：', '④ Close the black window, open a new one (Win + R → cmd → Enter), type <code>codex --version</code> — a version number means success:')} />
                       <pre><code>codex --version</code></pre>
                       </div>
                     <div class="cfg-new-only">
