@@ -169,6 +169,7 @@ const T = {
                         <button class="cfg-chip active" data-dim="tool" data-val="codex"><img src="/icons/codex.png" width="16" height="16" alt="" class="harness-icon-img" /> Codex</button>
                         <button class="cfg-chip" data-dim="tool" data-val="opencode"><img src="/icons/opencode.png" width="16" height="16" alt="" class="harness-icon-img" /> OpenCode</button>
                         <button class="cfg-chip" data-dim="tool" data-val="workbuddy"><img src="/icons/workbuddy.svg" width="16" height="16" alt="" class="harness-icon-img" /> WorkBuddy</button>
+                        <button class="cfg-chip" data-dim="tool" data-val="claude"><img src="/icons/anthropic.svg" width="16" height="16" alt="" class="harness-icon-img" /> Claude Code</button>
                       </div>
                       <div class="cfg-row">
                         <span class="cfg-label">{L('当前状态', 'Current status')}</span>
@@ -467,7 +468,61 @@ xdg-open "$HOME/.config/opencode/opencode.json"  # Linux</code></pre>
                 </div>
                     </div>
                   </div>
-                  <div class="harness-panel" id="harness-workbuddy">
+                  <div class="harness-panel" id="harness-claude">
+                  <div class="os-panel active" id="os-win">
+                      <div class="cfg-install">
+                      <p><b>{L('1. 安装 Claude Code（共 4 步）', '1. Install Claude Code (4 steps)')}</b></p>
+                      <p set:html={L('① 打开 <a href="https://nodejs.org/zh-cn/download">nodejs.org/zh-cn/download</a>，点击「Windows 安装程序（MSI）」下载并安装。', '① Open <a href="https://nodejs.org/en/download">nodejs.org/en/download</a>, click "Windows Installer (.msi)" to download and install.')} />
+                      <p set:html={L('② 按 <code>Win + R</code>，输入 <code>cmd</code>，回车，先设置国内镜像（一次性）：', '② Press <code>Win + R</code>, type <code>cmd</code>, hit Enter, then set the CN registry (one-time):')} />
+                      <pre><code>npm config set registry https://registry.npmmirror.com</code></pre>
+                      <p set:html={L('③ 安装 Claude Code：', '③ Install Claude Code:')} />
+                      <pre><code>npm i -g @anthropic-ai/claude-code</code></pre>
+                      <p set:html={L('④ 关掉窗口，重新按 <code>Win + R</code> → <code>cmd</code> → 回车，输入 <code>claude --version</code>，显示版本号即成功。', '④ Close it, reopen (Win + R → cmd → Enter), type <code>claude --version</code> — a version number means success.')} />
+                      </div>
+                    <div class="cfg-new-only">
+                      <p><b>{L('2. 写入配置', '2. Configure')}</b></p>
+                      <p set:html={L('打开配置目录（没有就先在命令行运行 <code>mkdir "%USERPROFILE%\\.claude"</code>），新建或编辑 <code>settings.json</code>（别存成 .txt），写入：', 'Open the config folder (run <code>mkdir "%USERPROFILE%\\.claude"</code> first if missing), create or edit <code>settings.json</code> (avoid saving as .txt) with:')} />
+                      <pre><code>{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",
+    "ANTHROPIC_AUTH_TOKEN": "{lang === 'zh' ? 'sk-你的API令牌' : 'sk-your-key'}",
+    "ANTHROPIC_MODEL": "claude-sonnet-5",
+    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"
+  }
+}</code></pre>
+                      <p set:html={L('把 <code>sk-你的API令牌</code> 换成你在上方「获取 API 密钥」里生成的令牌，保存后关闭。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above, then save and close.')} />
+                    </div>
+                      <p><b>{L('3. 验证', '3. Verify')}</b></p>
+                      <p>{L('重新打开 Claude Code，随便发一句话，能正常回复即配置成功。默认模型 claude-sonnet-5；想换模型改配置里的 ANTHROPIC_MODEL（可选列表见模型广场）。', 'Reopen Claude Code and send any message — a normal reply means it works. Default model is claude-sonnet-5; change ANTHROPIC_MODEL in the config to switch (see Model Gallery for options).')}</p>
+                  </div>
+                  <div class="os-panel" id="os-unix">
+                      <div class="cfg-install">
+                      <p><b>{L('1. 安装 Claude Code', '1. Install Claude Code')}</b></p>
+                      <p set:html={L('打开终端，先设置国内镜像（一次性），再安装：', 'Open a terminal, set the CN registry (one-time), then install:')} />
+                      <pre><code>npm config set registry https://registry.npmmirror.com
+npm i -g @anthropic-ai/claude-code</code></pre>
+                      <p set:html={L('安装完成后<b>关闭终端重新打开</b>，验证：', 'After install, <b>close and reopen the terminal</b>, then verify:')} />
+                      <pre><code>claude --version</code></pre>
+                      </div>
+                    <div class="cfg-new-only">
+                      <p><b>{L('2. 写入配置', '2. Configure')}</b></p>
+                      <pre><code>mkdir -p "$HOME/.claude"</code></pre>
+                      <p>{L('在 <code>~/.claude/settings.json</code>（没有就新建）写入：', 'Create or edit <code>~/.claude/settings.json</code> with:')}</p>
+                      <pre><code>{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",
+    "ANTHROPIC_AUTH_TOKEN": "{lang === 'zh' ? 'sk-你的API令牌' : 'sk-your-key'}",
+    "ANTHROPIC_MODEL": "claude-sonnet-5",
+    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"
+  }
+}</code></pre>
+                      <p set:html={L('把 <code>sk-你的API令牌</code> 换成你在上方「获取 API 密钥」里生成的令牌，保存后关闭。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above, then save and close.')} />
+                    </div>
+                      <p><b>{L('3. 验证', '3. Verify')}</b></p>
+                      <p>{L('重新打开 Claude Code，随便发一句话，能正常回复即配置成功。默认模型 claude-sonnet-5；想换模型改配置里的 ANTHROPIC_MODEL（可选列表见模型广场）。', 'Reopen Claude Code and send any message — a normal reply means it works. Default model is claude-sonnet-5; change ANTHROPIC_MODEL in the config to switch (see Model Gallery for options).')}</p>
+                  </div>
+                </div>
+                <div class="harness-panel" id="harness-workbuddy">
                     <div class="cfg-install">
                       <p><b>{L('1. 下载并安装 WorkBuddy', '1. Download and install WorkBuddy')}</b></p>
                       <p>{L('前往 WorkBuddy 官网下载桌面客户端，安装后打开。', 'Download the WorkBuddy desktop app from its official website, install and open it.')}</p>
@@ -621,7 +676,7 @@ API Key：{lang === 'zh' ? 'sk-你的API令牌' : 'sk-your-key'}
         var h = (location.hash || '').replace('#', '');
         if (!h) return;
         var parts = h.split('-');
-        if (['codex', 'opencode', 'workbuddy'].indexOf(parts[0]) >= 0) {
+        if (['codex', 'opencode', 'workbuddy', 'claude'].indexOf(parts[0]) >= 0) {
           var host = document.getElementById('connect');
           if (host) setStepOpen(host, true);
           cfgSetChip('tool', parts[0]);
