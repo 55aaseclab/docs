@@ -477,16 +477,19 @@ xdg-open "$HOME/.config/opencode/opencode.json"  # Linux</code></pre>
                       <pre><code>npm config set registry https://registry.npmmirror.com</code></pre>
                       <p set:html={L('③ 安装 Claude Code：', '③ Install Claude Code:')} />
                       <pre><code>npm i -g @anthropic-ai/claude-code</code></pre>
-                      <p set:html={L('④ 关掉窗口，重新按 <code>Win + R</code> → <code>cmd</code> → 回车，输入 <code>claude --version</code>，显示版本号即成功。', '④ Close it, reopen (Win + R → cmd → Enter), type <code>claude --version</code> — a version number means success.')} />
+                      <p set:html={L('④ 关掉窗口，重新按 <code>Win + R</code> → <code>cmd</code> → 回车，输入 <code>claude --version</code>，显示版本号即成功。若报 <code>missing optional dependency</code>，先运行 <code>npm cache clean --force</code>，再重跑 ③。', '④ Close it, reopen (Win + R → cmd → Enter), type <code>claude --version</code> — a version number means success. If it reports <code>missing optional dependency</code>, run <code>npm cache clean --force</code> and redo step ③.')} />
+                      <pre><code>claude --version</code></pre>
                       </div>
                     <div class="cfg-new-only">
                       <p><b>{L('2. 写入配置', '2. Configure')}</b></p>
-                      <p set:html={L('打开配置目录（没有就先在命令行运行 <code>mkdir "%USERPROFILE%\\.claude"</code>），新建或编辑 <code>settings.json</code>（别存成 .txt），写入：', 'Open the config folder (run <code>mkdir "%USERPROFILE%\\.claude"</code> first if missing), create or edit <code>settings.json</code> (avoid saving as .txt) with:')} />
+                      <p set:html={L('打开配置目录（提示找不到文件夹时，先运行 <code>mkdir "%USERPROFILE%\\.claude"</code>）：', 'Open the config folder (run <code>mkdir "%USERPROFILE%\\.claude"</code> first if it does not exist):')} />
+                      <pre><code>start "" "%USERPROFILE%\.claude"</code></pre>
+                      <p set:html={L('在目录里新建或编辑 <code>settings.json</code>（注意别存成 <code>settings.json.txt</code>），写入：', 'Create or edit <code>settings.json</code> in that folder (avoid saving as <code>settings.json.txt</code>) with:')} />
                       <pre><code set:html={L('{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-你的API令牌",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}', '{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-your-key",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}')} /></pre>
-                      <p set:html={L('把 <code>sk-你的API令牌</code> 换成你在上方「获取 API 密钥」里生成的令牌，保存后关闭。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above, then save and close.')} />
-                    </div>
+                      <p set:html={L('把 <code>sk-你的API令牌</code> 改成你在上方「获取 API 密钥」里生成的令牌。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above.')} />
+                      </div>
                       <p><b>{L('3. 验证', '3. Verify')}</b></p>
-                      <p>{L('重新打开 Claude Code，随便发一句话，能正常回复即配置成功。默认模型 claude-sonnet-5；想换模型改配置里的 ANTHROPIC_MODEL（可选列表见模型广场）。', 'Reopen Claude Code and send any message — a normal reply means it works. Default model is claude-sonnet-5; change ANTHROPIC_MODEL in the config to switch (see Model Gallery for options).')}</p>
+                      <p set:html={L('运行 <code>claude</code>，随便发一句话，能正常回复即配置成功。', 'Run <code>claude</code> and send any message — a normal reply means it works.')} />
                   </div>
                   <div class="os-panel" id="os-unix">
                       <div class="cfg-install">
@@ -497,15 +500,6 @@ npm i -g @anthropic-ai/claude-code</code></pre>
                       <p set:html={L('安装完成后<b>关闭终端重新打开</b>，验证：', 'After install, <b>close and reopen the terminal</b>, then verify:')} />
                       <pre><code>claude --version</code></pre>
                       </div>
-                    <div class="cfg-new-only">
-                      <p><b>{L('2. 写入配置', '2. Configure')}</b></p>
-                      <pre><code>mkdir -p "$HOME/.claude"</code></pre>
-                      <p>{L('在 <code>~/.claude/settings.json</code>（没有就新建）写入：', 'Create or edit <code>~/.claude/settings.json</code> with:')}</p>
-                      <pre><code set:html={L('{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-你的API令牌",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}', '{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-your-key",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}')} /></pre>
-                      <p set:html={L('把 <code>sk-你的API令牌</code> 换成你在上方「获取 API 密钥」里生成的令牌，保存后关闭。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above, then save and close.')} />
-                    </div>
-                      <p><b>{L('3. 验证', '3. Verify')}</b></p>
-                      <p>{L('重新打开 Claude Code，随便发一句话，能正常回复即配置成功。默认模型 claude-sonnet-5；想换模型改配置里的 ANTHROPIC_MODEL（可选列表见模型广场）。', 'Reopen Claude Code and send any message — a normal reply means it works. Default model is claude-sonnet-5; change ANTHROPIC_MODEL in the config to switch (see Model Gallery for options).')}</p>
                   </div>
                 </div>
                 <div class="harness-panel" id="harness-workbuddy">
