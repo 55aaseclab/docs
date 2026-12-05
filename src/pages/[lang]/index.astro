@@ -482,14 +482,21 @@ xdg-open "$HOME/.config/opencode/opencode.json"  # Linux</code></pre>
                     <div class="cfg-new-only">
                       <p><b>{L('2. 写入配置', '2. Configure')}</b></p>
                       <p set:html={L('打开配置目录（没有就先在命令行运行 <code>mkdir "%USERPROFILE%\\.claude"</code>），新建或编辑 <code>settings.json</code>（别存成 .txt），写入：', 'Open the config folder (run <code>mkdir "%USERPROFILE%\\.claude"</code> first if missing), create or edit <code>settings.json</code> (avoid saving as .txt) with:')} />
-                      <pre><code>{
+                      <pre><code set:html={L('{
   "env": {
     "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",
-    "ANTHROPIC_AUTH_TOKEN": "{lang === 'zh' ? 'sk-你的API令牌' : 'sk-your-key'}",
+    "ANTHROPIC_AUTH_TOKEN": "sk-你的API令牌",
     "ANTHROPIC_MODEL": "claude-sonnet-5",
     "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"
   }
-}</code></pre>
+}', '{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",
+    "ANTHROPIC_AUTH_TOKEN": "sk-your-key",
+    "ANTHROPIC_MODEL": "claude-sonnet-5",
+    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"
+  }
+}')} /></pre>
                       <p set:html={L('把 <code>sk-你的API令牌</code> 换成你在上方「获取 API 密钥」里生成的令牌，保存后关闭。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above, then save and close.')} />
                     </div>
                       <p><b>{L('3. 验证', '3. Verify')}</b></p>
@@ -508,14 +515,21 @@ npm i -g @anthropic-ai/claude-code</code></pre>
                       <p><b>{L('2. 写入配置', '2. Configure')}</b></p>
                       <pre><code>mkdir -p "$HOME/.claude"</code></pre>
                       <p>{L('在 <code>~/.claude/settings.json</code>（没有就新建）写入：', 'Create or edit <code>~/.claude/settings.json</code> with:')}</p>
-                      <pre><code>{
+                      <pre><code set:html={L('{
   "env": {
     "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",
-    "ANTHROPIC_AUTH_TOKEN": "{lang === 'zh' ? 'sk-你的API令牌' : 'sk-your-key'}",
+    "ANTHROPIC_AUTH_TOKEN": "sk-你的API令牌",
     "ANTHROPIC_MODEL": "claude-sonnet-5",
     "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"
   }
-}</code></pre>
+}', '{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",
+    "ANTHROPIC_AUTH_TOKEN": "sk-your-key",
+    "ANTHROPIC_MODEL": "claude-sonnet-5",
+    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"
+  }
+}')} /></pre>
                       <p set:html={L('把 <code>sk-你的API令牌</code> 换成你在上方「获取 API 密钥」里生成的令牌，保存后关闭。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above, then save and close.')} />
                     </div>
                       <p><b>{L('3. 验证', '3. Verify')}</b></p>
