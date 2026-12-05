@@ -182,7 +182,7 @@ const T = {
                                         <div class="os-panel active" id="os-win">
                       <div class="cfg-install">
                       <p><b>{L('1. 安装 Codex', '1. Install Codex')}</b></p>
-                      <p set:html={L('按 <code>Win + R</code>，输入 <code>cmd</code> 回车打开命令行，运行：', 'Press <code>Win + R</code>, type <code>cmd</code> and hit Enter, then run:')} />
+                      <p set:html={L('前置：先安装 <b>Node.js</b>（<a href="https://nodejs.org/zh-cn/download">nodejs.org</a> 下载 LTS 安装包一路下一步，或管理员 PowerShell 运行 <code>winget install OpenJS.NodeJS.LTS</code>），装完<b>重开命令行</b>。然后按 <code>Win + R</code>，输入 <code>cmd</code> 回车打开命令行，运行：', 'Prerequisite: install <b>Node.js</b> first (<a href="https://nodejs.org/en/download">nodejs.org</a> LTS installer, or in admin PowerShell run <code>winget install OpenJS.NodeJS.LTS</code>), then reopen the terminal. Press <code>Win + R</code>, type <code>cmd</code> and hit Enter, then run:')} />
                       <pre><code>npm i -g @openai/codex@latest</code></pre>
                       <p set:html={L('安装完成后<b>关闭命令行窗口重新打开</b>，验证：', 'After install, <b>close and reopen the terminal</b>, then verify:')} />
                       <pre><code>codex --version</code></pre>
@@ -238,7 +238,7 @@ disable_response_storage = true</code></pre>
                     <div class="os-panel" id="os-unix">
                       <div class="cfg-install">
                       <p><b>{L('1. 安装 Codex', '1. Install Codex')}</b></p>
-                      <p>{L('打开终端，运行：', 'Open a terminal and run:')}</p>
+                      <p>{L('前置：需要 Node.js（macOS：brew install node；Linux：apt install nodejs npm，或 nodejs.org 下载）。打开终端，运行：', 'Prerequisite: Node.js required (macOS: brew install node; Linux: apt install nodejs npm, or download from nodejs.org). Open a terminal and run:')}</p>
                       <pre><code>npm i -g @openai/codex@latest</code></pre>
                       <p set:html={L('安装完成后<b>关闭终端重新打开</b>，验证：', 'After install, <b>close and reopen the terminal</b>, then verify:')} />
                       <pre><code>codex --version</code></pre>
