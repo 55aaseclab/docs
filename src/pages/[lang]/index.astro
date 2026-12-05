@@ -489,11 +489,12 @@ xdg-open "$HOME/.config/opencode/opencode.json"  # Linux</code></pre>
                       <p set:html={L('把 <code>sk-你的API令牌</code> 改成你在上方「获取 API 密钥」里生成的令牌。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above.')} />
                       </div>
                     <div class="cfg-used-only" hidden>
-                      <p set:html={L('打开配置文件夹（按 <code>Win + R</code>，输入下面内容，回车）：', 'Open the config folder (press <code>Win + R</code>, paste the line below, hit Enter):')} />
-                      <pre><code>%USERPROFILE%\.claude</code></pre>
-                      <p set:html={L('用记事本打开 <code>settings.json</code>，改两处：换令牌改 <code>"ANTHROPIC_AUTH_TOKEN"</code> 后面引号里的内容；换默认模型改 <code>"ANTHROPIC_MODEL"</code> 后面引号里的内容（可选模型见模型广场）。', 'Open <code>settings.json</code> with Notepad and edit two values: the string after <code>"ANTHROPIC_AUTH_TOKEN"</code> (new token) and after <code>"ANTHROPIC_MODEL"</code> (default model; see Model Gallery).')} />
-                      <pre><code>notepad "%USERPROFILE%\.claude\settings.json"</code></pre>
-                      <p set:html={L('保存（Ctrl + S）并关闭，重新打开 Claude Code 生效。', 'Save (Ctrl + S), close, and reopen Claude Code to apply.')} />
+                      <p>{L('打开配置目录：', 'Open the config folder:')}</p>
+                      <pre><code>start "" "%USERPROFILE%\.claude"</code></pre>
+                      <p set:html={L('打开 <code>settings.json</code>：', 'Open <code>settings.json</code>:')} />
+                      <p>{L('把文件内容替换为下面整段（已有就只改令牌一行）：', 'Replace the file content with the block below (or just update the token line):')}</p>
+                      <pre><code set:html={L('{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-你的API令牌",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}', '{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-your-key",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}')} /></pre>
+                      <p set:html={L('把 <code>sk-你的API令牌</code> 改成你在上方「获取 API 密钥」里生成的令牌，保存后关闭。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above, then save and close.')} />
                     </div>
                       <p><b>{L('3. 验证', '3. Verify')}</b></p>
                       <p set:html={L('运行 <code>claude</code>，随便发一句话，能正常回复即配置成功。', 'Run <code>claude</code> and send any message — a normal reply means it works.')} />
@@ -521,10 +522,13 @@ mkdir -p "$HOME/.claude" && xdg-open "$HOME/.claude/settings.json"  # Linux</cod
                       <pre><code set:html={L('{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-你的API令牌",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}', '{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-your-key",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}')} /></pre>
                     </div>
                     <div class="cfg-used-only" hidden>
-                      <p>{L('打开配置文件：', 'Open the config file:')}</p>
-                      <pre><code>nano ~/.claude/settings.json</code></pre>
-                      <p set:html={L('改两处：换令牌改 <code>"ANTHROPIC_AUTH_TOKEN"</code> 后面引号里的内容；换默认模型改 <code>"ANTHROPIC_MODEL"</code> 后面引号里的内容（可选模型见模型广场）。', 'Edit two values: the string after <code>"ANTHROPIC_AUTH_TOKEN"</code> (new token) and after <code>"ANTHROPIC_MODEL"</code> (default model; see Model Gallery).')} />
-                      <p set:html={L('保存退出：Ctrl + O → 回车 → Ctrl + X，重新打开 Claude Code 生效。', 'Save and exit: Ctrl + O → Enter → Ctrl + X, then reopen Claude Code to apply.')} />
+                      <p>{L('打开配置目录：', 'Open the config folder:')}</p>
+                      <pre><code>mkdir -p "$HOME/.claude" && open -e "$HOME/.claude/settings.json"   # macOS
+mkdir -p "$HOME/.claude" && xdg-open "$HOME/.claude/settings.json"  # Linux</code></pre>
+                      <p set:html={L('打开 <code>settings.json</code>：', 'Open <code>settings.json</code>:')} />
+                      <p>{L('把文件内容替换为下面整段（已有就只改令牌一行）：', 'Replace the file content with the block below (or just update the token line):')}</p>
+                      <pre><code set:html={L('{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-你的API令牌",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}', '{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-your-key",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}')} /></pre>
+                      <p set:html={L('把 <code>sk-你的API令牌</code> 改成你在上方「获取 API 密钥」里生成的令牌，保存后关闭。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above, then save and close.')} />
                     </div>
                       <p><b>{L('3. 验证', '3. Verify')}</b></p>
                       <p set:html={L('运行 <code>claude</code>，随便发一句话，能正常回复即配置成功。', 'Run <code>claude</code> and send any message — a normal reply means it works.')} />
