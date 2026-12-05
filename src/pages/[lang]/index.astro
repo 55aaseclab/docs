@@ -181,15 +181,12 @@ const T = {
                   <div class="harness-panel active" id="harness-codex">
                                         <div class="os-panel active" id="os-win">
                       <div class="cfg-install">
-                      <p><b>{L('1. 安装 Codex（共 4 步）', '1. Install Codex (4 steps)')}</b></p>
-                      <p set:html={L('① 打开 <a href="https://nodejs.org/zh-cn/download">nodejs.org/zh-cn/download</a>，点击「Windows 安装程序（MSI）」下载并安装。', '① Open <a href="https://nodejs.org/en/download">nodejs.org/en/download</a>, click "Windows Installer (.msi)" to download and install.')} />
-                      <p set:html={L('② 按 <code>Win + R</code>，输入 <code>cmd</code>，回车。', '② Press <code>Win + R</code>, type <code>cmd</code>, hit Enter.')} />
-                      <p set:html={L('③ 在弹出的窗口里输入下面的命令，回车，等它跑完：', '③ In the window that opens, type the command below, hit Enter, wait for it to finish:')} />
-                      <pre><code>npm i -g @openai/codex@latest</code></pre>
-                      <p set:html={L('④ 关掉窗口，重新按 <code>Win + R</code> → <code>cmd</code> → 回车，输入 <code>codex --version</code>，显示版本号即成功：', '④ Close it, reopen (Win + R → cmd → Enter), type <code>codex --version</code> — a version number means success:')} />
+                      <p><b>{L('1. 安装 Codex（共 3 步）', '1. Install Codex (3 steps)')}</b></p>
+                      <p set:html={L('① 按 <code>Win + R</code>，输入 <code>cmd</code>，回车。', '① Press <code>Win + R</code>, type <code>cmd</code>, hit Enter.')} />
+                      <p set:html={L('② 粘贴下面的命令，回车，等它跑完：', '② Paste the command below, hit Enter, wait for it to finish:')} />
+                      <pre><code>powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"</code></pre>
+                      <p set:html={L('③ 关掉窗口，重新按 <code>Win + R</code> → <code>cmd</code> → 回车，输入 <code>codex --version</code>，显示版本号即成功：', '③ Close it, reopen (Win + R → cmd → Enter), type <code>codex --version</code> — a version number means success:')} />
                       <pre><code>codex --version</code></pre>
-                      <p set:html={L('⑤ 若显示 <code>missing optional dependency</code>，运行：', '⑤ If it reports <code>missing optional dependency</code>, run:')} />
-                      <pre><code>npm i -g @openai/codex-win32-x64</code></pre>
                       </div>
                     <div class="cfg-new-only">
                       <p><b>{L('2. 写入配置', '2. Configure')}</b></p>
@@ -240,11 +237,10 @@ model_reasoning_effort = "high"</code></pre>
                     <div class="os-panel" id="os-unix">
                       <div class="cfg-install">
                       <p><b>{L('1. 安装 Codex', '1. Install Codex')}</b></p>
-                      <p>{L('前置：需要 Node.js（macOS：brew install node；Linux：apt install nodejs npm，或 nodejs.org 下载）。打开终端，运行：', 'Prerequisite: Node.js required (macOS: brew install node; Linux: apt install nodejs npm, or download from nodejs.org). Open a terminal and run:')}</p>
-                      <pre><code>npm i -g @openai/codex@latest</code></pre>
+                      <p>{L('打开终端，运行：', 'Open a terminal and run:')}</p>
+                      <pre><code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code></pre>
                       <p set:html={L('安装完成后<b>关闭终端重新打开</b>，验证：', 'After install, <b>close and reopen the terminal</b>, then verify:')} />
                       <pre><code>codex --version</code></pre>
-                      <p set:html={L('提示 <code>EACCES: permission denied</code> 时，在命令前加 <code>sudo</code> 重试。', 'If you see <code>EACCES: permission denied</code>, retry with <code>sudo</code> in front.')} />
                       </div>
                     <div class="cfg-new-only">
                       <p><b>{L('2. 写入配置', '2. Configure')}</b></p>
