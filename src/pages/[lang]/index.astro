@@ -182,7 +182,7 @@ const T = {
                   <div class="harness-panel active" id="harness-codex">
                                         <div class="os-panel active" id="os-win">
                       <div class="cfg-install">
-                      <p><b>{L('1. 安装 Codex（共 4 步）', '1. Install Codex (4 steps)')}</b></p>
+                      <p><b>{L('1. 安装 Codex', '1. Install Codex')}</b></p>
                       <p set:html={L('① 打开 <a href="https://nodejs.org/zh-cn/download">nodejs.org/zh-cn/download</a>，点击「Windows 安装程序（MSI）」下载并安装。', '① Open <a href="https://nodejs.org/en/download">nodejs.org/en/download</a>, click "Windows Installer (.msi)" to download and install.')} />
                       <p set:html={L('② 按 <code>Win + R</code>，输入 <code>cmd</code>，回车，先设置国内镜像（一次性）：', '② Press <code>Win + R</code>, type <code>cmd</code>, hit Enter, then set the CN registry (one-time):')} />
                       <pre><code>npm config set registry https://registry.npmmirror.com</code></pre>
@@ -471,7 +471,7 @@ xdg-open "$HOME/.config/opencode/opencode.json"  # Linux</code></pre>
                   <div class="harness-panel" id="harness-claude">
                   <div class="os-panel active" id="os-win">
                       <div class="cfg-install">
-                      <p><b>{L('1. 安装 Claude Code（共 4 步）', '1. Install Claude Code (4 steps)')}</b></p>
+                      <p><b>{L('1. 安装 Claude Code', '1. Install Claude Code')}</b></p>
                       <p set:html={L('① 打开 <a href="https://nodejs.org/zh-cn/download">nodejs.org/zh-cn/download</a>，点击「Windows 安装程序（MSI）」下载并安装。', '① Open <a href="https://nodejs.org/en/download">nodejs.org/en/download</a>, click "Windows Installer (.msi)" to download and install.')} />
                       <p set:html={L('② 按 <code>Win + R</code>，输入 <code>cmd</code>，回车，先设置国内镜像（一次性）：', '② Press <code>Win + R</code>, type <code>cmd</code>, hit Enter, then set the CN registry (one-time):')} />
                       <pre><code>npm config set registry https://registry.npmmirror.com</code></pre>
@@ -488,6 +488,10 @@ xdg-open "$HOME/.config/opencode/opencode.json"  # Linux</code></pre>
                       <pre><code set:html={L('{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-你的API令牌",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}', '{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-your-key",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}')} /></pre>
                       <p set:html={L('把 <code>sk-你的API令牌</code> 改成你在上方「获取 API 密钥」里生成的令牌。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above.')} />
                       </div>
+                    <div class="cfg-used-only" hidden>
+                      <p><b>{L('2. 修改已有配置', '2. Update the existing config')}</b></p>
+                      <p set:html={L('打开 <code>%USERPROFILE%\\.claude\\settings.json</code>，编辑 <code>env</code> 里的 <code>ANTHROPIC_AUTH_TOKEN</code>（换令牌）或 <code>ANTHROPIC_MODEL</code>（换模型），保存后重启 Claude Code。', 'Open <code>%USERPROFILE%\\.claude\\settings.json</code>, edit <code>ANTHROPIC_AUTH_TOKEN</code> (token) or <code>ANTHROPIC_MODEL</code> (model) under <code>env</code>, save and restart Claude Code.')} />
+                    </div>
                       <p><b>{L('3. 验证', '3. Verify')}</b></p>
                       <p set:html={L('运行 <code>claude</code>，随便发一句话，能正常回复即配置成功。', 'Run <code>claude</code> and send any message — a normal reply means it works.')} />
 <div class="step-faq skill-install">
@@ -502,12 +506,23 @@ xdg-open "$HOME/.config/opencode/opencode.json"  # Linux</code></pre>
                   <div class="os-panel" id="os-unix">
                       <div class="cfg-install">
                       <p><b>{L('1. 安装 Claude Code', '1. Install Claude Code')}</b></p>
-                      <p set:html={L('打开终端，先设置国内镜像（一次性），再安装：', 'Open a terminal, set the CN registry (one-time), then install:')} />
+                      <p>{L('打开终端，先设置国内镜像（一次性），再安装：', 'Open a terminal, set the CN registry (one-time), then install:')}</p>
                       <pre><code>npm config set registry https://registry.npmmirror.com
 npm i -g @anthropic-ai/claude-code</code></pre>
-                      <p set:html={L('安装完成后<b>关闭终端重新打开</b>，验证：', 'After install, <b>close and reopen the terminal</b>, then verify:')} />
-                      <pre><code>claude --version</code></pre>
                       </div>
+                    <div class="cfg-new-only">
+                      <p><b>{L('2. 写入配置', '2. Configure')}</b></p>
+                      <pre><code>mkdir -p "$HOME/.claude" && open -e "$HOME/.claude/settings.json"   # macOS
+mkdir -p "$HOME/.claude" && xdg-open "$HOME/.claude/settings.json"  # Linux</code></pre>
+                      <p set:html={L('在打开的文本编辑器里粘贴以下内容，把 <code>sk-你的API令牌</code> 改成你自己的令牌，保存后关闭：', 'Paste the following in the editor that opens, change <code>sk-your-key</code> to your own token, then save and close:')} />
+                      <pre><code set:html={L('{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-你的API令牌",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}', '{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-your-key",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}')} /></pre>
+                    </div>
+                    <div class="cfg-used-only" hidden>
+                      <p><b>{L('2. 修改已有配置', '2. Update the existing config')}</b></p>
+                      <p set:html={L('打开 <code>~/.claude/settings.json</code>，编辑 <code>ANTHROPIC_AUTH_TOKEN</code>（换令牌）或 <code>ANTHROPIC_MODEL</code>（换模型），保存后重启 Claude Code。', 'Open <code>~/.claude/settings.json</code>, edit <code>ANTHROPIC_AUTH_TOKEN</code> (token) or <code>ANTHROPIC_MODEL</code> (model), save and restart Claude Code.')} />
+                    </div>
+                      <p><b>{L('3. 验证', '3. Verify')}</b></p>
+                      <p set:html={L('运行 <code>claude</code>，随便发一句话，能正常回复即配置成功。', 'Run <code>claude</code> and send any message — a normal reply means it works.')} />
                   </div>
                 </div>
                 <div class="harness-panel" id="harness-workbuddy">
