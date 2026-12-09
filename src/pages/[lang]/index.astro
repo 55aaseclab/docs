@@ -558,10 +558,17 @@ mkdir -p "$HOME/.claude" && xdg-open "$HOME/.claude/settings.json"  # Linux</cod
                       </div>
                       <div>
                       <p><b>{L('3. 测试并验证', '3. Test and verify')}</b></p>
-                      <p set:html={L('点击 <code>Test model discovery</code>，确认能发现 <code>claude-sonnet-5-5</code>。点击 <code>Apply Changes</code> 并重启应用；如出现配置选择，选刚保存的第三方配置。', 'Click <code>Test model discovery</code> and confirm <code>claude-sonnet-5-5</code> appears. Click <code>Apply Changes</code> and restart the app; if prompted, choose the third-party configuration you just saved.')} />
-                      <p set:html={L('进入 <code>Code</code>，新建本地会话，选择 <code>claude-sonnet-5-5</code> 并发送一条消息。收到回复后，到 55AA 控制台的「使用日志」确认有对应请求，即配置成功。', 'Open <code>Code</code>, start a local session, select <code>claude-sonnet-5-5</code>, and send a message. Once you get a reply, confirm the request appears in the 55AA dashboard\'s Usage Logs — that means it works.')} />
-                      <p>{L('可用模型：claude-opus-5-5、claude-sonnet-5-5、claude-fable-5-2、claude-haiku-5-5。', 'Available models: claude-opus-5-5, claude-sonnet-5-5, claude-fable-5-2, claude-haiku-5-5.')}</p>
-                      </div>
+                      <p set:html={L('点击 <code>Test model discovery</code>，确认能发现模型列表（应包含模型广场在售的 Claude 模型）。点击 <code>Apply Changes</code> 并重启应用；如出现配置选择，选刚保存的第三方配置。', 'Click <code>Test model discovery</code> and confirm the model list loads (it should include the Claude models on sale in the Model Gallery). Click <code>Apply Changes</code> and restart the app; if prompted, choose the third-party configuration you just saved.')} />
+                      <p set:html={L('进入 <code>Code</code>，新建本地会话，在模型列表中选择要使用的模型并发送一条消息。收到回复后，到 55AA 控制台的「使用日志」确认有对应请求，即配置成功。', 'Open <code>Code</code>, start a local session, pick the model you want from the model list, and send a message. Once you get a reply, confirm the request appears in the 55AA dashboard\'s Usage Logs — that means it works.')} />
+                      <div class="step-faq skill-install">
+                                        <p><b>{L('4. 安装生图技能 55aaimagegen', '4. Install the image skill 55aaimagegen')}</b><br/>
+                                        {L('把下面的提示词原样发给你的 AI 工具，它会自动下载并安装技能（工具请求写入技能目录时请批准）。安装后在对话里直接说「画一张……」即可生成图片，技能会自动从你当前工具的配置里找到 API 密钥。', 'Paste the prompt below verbatim into your AI tool — it downloads and installs the skill automatically (approve the write when the tool asks to save into its skill directory). Afterwards just say "draw ..." in the chat; the skill finds your API key from the tool you are using.')}</p>
+                                        <pre><code>{L(
+                                          '请安装 55AA 生图技能：GitHub 源：https://github.com/55aaseclab/docs/tree/main/public/skills/55aaimagegen（SKILL.md + references/；安装为技能名 55aaimagegen。）若安装器不支持子目录，则获取该目录下全部文件（SKILL.md、references/prompting.md、references/sample-prompts.md、references/image-api.md），保持相对目录结构写入你的技能目录。完成后告诉我如何触发它。',
+                                          'Install the 55AA image-generation skill: GitHub source: https://github.com/55aaseclab/docs/tree/main/public/skills/55aaimagegen (SKILL.md + references/; install as skill name 55aaimagegen.) If the installer does not support subdirectories, fetch all files in that directory (SKILL.md, references/prompting.md, references/sample-prompts.md, references/image-api.md) and write them into your skill directory preserving the relative folder structure. When done, tell me how to trigger it.'
+                                        )}</code></pre>
+                                            </div>
+                                            </div>
                     </div>
                     <div class="os-panel" id="os-unix">
                       <div class="cfg-install">
@@ -581,10 +588,17 @@ mkdir -p "$HOME/.claude" && xdg-open "$HOME/.claude/settings.json"  # Linux</cod
                       </div>
                       <div>
                       <p><b>{L('3. 测试并验证', '3. Test and verify')}</b></p>
-                      <p set:html={L('点击 <code>Test model discovery</code>，确认能发现 <code>claude-sonnet-5-5</code>。点击 <code>Apply Changes</code> 并重启应用；如出现配置选择，选刚保存的第三方配置。', 'Click <code>Test model discovery</code> and confirm <code>claude-sonnet-5-5</code> appears. Click <code>Apply Changes</code> and restart the app; if prompted, choose the third-party configuration you just saved.')} />
-                      <p set:html={L('进入 <code>Code</code>，新建本地会话，选择 <code>claude-sonnet-5-5</code> 并发送一条消息。收到回复后，到 55AA 控制台的「使用日志」确认有对应请求，即配置成功。', 'Open <code>Code</code>, start a local session, select <code>claude-sonnet-5-5</code>, and send a message. Once you get a reply, confirm the request appears in the 55AA dashboard\'s Usage Logs — that means it works.')} />
-                      <p>{L('可用模型：claude-opus-5-5、claude-sonnet-5-5、claude-fable-5-2、claude-haiku-5-5。', 'Available models: claude-opus-5-5, claude-sonnet-5-5, claude-fable-5-2, claude-haiku-5-5.')}</p>
-                      </div>
+                      <p set:html={L('点击 <code>Test model discovery</code>，确认能发现模型列表（应包含模型广场在售的 Claude 模型）。点击 <code>Apply Changes</code> 并重启应用；如出现配置选择，选刚保存的第三方配置。', 'Click <code>Test model discovery</code> and confirm the model list loads (it should include the Claude models on sale in the Model Gallery). Click <code>Apply Changes</code> and restart the app; if prompted, choose the third-party configuration you just saved.')} />
+                      <p set:html={L('进入 <code>Code</code>，新建本地会话，在模型列表中选择要使用的模型并发送一条消息。收到回复后，到 55AA 控制台的「使用日志」确认有对应请求，即配置成功。', 'Open <code>Code</code>, start a local session, pick the model you want from the model list, and send a message. Once you get a reply, confirm the request appears in the 55AA dashboard\'s Usage Logs — that means it works.')} />
+                      <div class="step-faq skill-install">
+                                        <p><b>{L('4. 安装生图技能 55aaimagegen', '4. Install the image skill 55aaimagegen')}</b><br/>
+                                        {L('把下面的提示词原样发给你的 AI 工具，它会自动下载并安装技能（工具请求写入技能目录时请批准）。安装后在对话里直接说「画一张……」即可生成图片，技能会自动从你当前工具的配置里找到 API 密钥。', 'Paste the prompt below verbatim into your AI tool — it downloads and installs the skill automatically (approve the write when the tool asks to save into its skill directory). Afterwards just say "draw ..." in the chat; the skill finds your API key from the tool you are using.')}</p>
+                                        <pre><code>{L(
+                                          '请安装 55AA 生图技能：GitHub 源：https://github.com/55aaseclab/docs/tree/main/public/skills/55aaimagegen（SKILL.md + references/；安装为技能名 55aaimagegen。）若安装器不支持子目录，则获取该目录下全部文件（SKILL.md、references/prompting.md、references/sample-prompts.md、references/image-api.md），保持相对目录结构写入你的技能目录。完成后告诉我如何触发它。',
+                                          'Install the 55AA image-generation skill: GitHub source: https://github.com/55aaseclab/docs/tree/main/public/skills/55aaimagegen (SKILL.md + references/; install as skill name 55aaimagegen.) If the installer does not support subdirectories, fetch all files in that directory (SKILL.md, references/prompting.md, references/sample-prompts.md, references/image-api.md) and write them into your skill directory preserving the relative folder structure. When done, tell me how to trigger it.'
+                                        )}</code></pre>
+                                            </div>
+                                            </div>
                     </div>
                 </div>
                 <div class="harness-panel" id="harness-workbuddy">
