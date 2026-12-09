@@ -170,6 +170,7 @@ const T = {
                         <button class="cfg-chip" data-dim="tool" data-val="opencode"><img src="/icons/opencode.png" width="16" height="16" alt="" class="harness-icon-img" /> OpenCode</button>
                         <button class="cfg-chip" data-dim="tool" data-val="workbuddy"><img src="/icons/workbuddy.svg" width="16" height="16" alt="" class="harness-icon-img" /> WorkBuddy</button>
                         <button class="cfg-chip" data-dim="tool" data-val="claude"><img src="/icons/claude.svg" width="16" height="16" alt="" class="harness-icon-img" /> Claude Code</button>
+                        <button class="cfg-chip" data-dim="tool" data-val="claudeapp"><img src="/icons/claude.svg" width="16" height="16" alt="" class="harness-icon-img" /> Claude Code App</button>
                       </div>
                       <div class="cfg-row">
                         <span class="cfg-label">{L('当前状态', 'Current status')}</span>
@@ -481,7 +482,7 @@ xdg-open "$HOME/.config/opencode/opencode.json"  # Linux</code></pre>
                       <p set:html={L('打开配置目录（提示找不到文件夹时，先运行 <code>mkdir "%USERPROFILE%\\.claude"</code>）：', 'Open the config folder (run <code>mkdir "%USERPROFILE%\\.claude"</code> first if it does not exist):')} />
                       <pre><code>start "" "%USERPROFILE%\.claude"</code></pre>
                       <p set:html={L('在目录里新建或编辑 <code>settings.json</code>（注意别存成 <code>settings.json.txt</code>），写入：', 'Create or edit <code>settings.json</code> in that folder (avoid saving as <code>settings.json.txt</code>) with:')} />
-                      <pre><code set:html={L('{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-你的API令牌",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}', '{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-your-key",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}')} /></pre>
+                      <pre><code set:html={L('{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-你的API令牌",\n    "ANTHROPIC_MODEL": "claude-sonnet-5-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}', '{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-your-key",\n    "ANTHROPIC_MODEL": "claude-sonnet-5-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}')} /></pre>
                       <p set:html={L('把 <code>sk-你的API令牌</code> 改成你在上方「获取 API 密钥」里生成的令牌。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above.')} />
                       </div>
                     <div class="cfg-used-only" hidden>
@@ -489,7 +490,7 @@ xdg-open "$HOME/.config/opencode/opencode.json"  # Linux</code></pre>
                       <pre><code>start "" "%USERPROFILE%\.claude"</code></pre>
                       <p><b>{L('2. 修改 settings.json', '2. Edit settings.json')}</b></p>
                       <p>{L('把文件内容替换为下面整段（已有就只改令牌一行）：', 'Replace the file content with the block below (or just update the token line):')}</p>
-                      <pre><code set:html={L('{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-你的API令牌",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}', '{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-your-key",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}')} /></pre>
+                      <pre><code set:html={L('{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-你的API令牌",\n    "ANTHROPIC_MODEL": "claude-sonnet-5-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}', '{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-your-key",\n    "ANTHROPIC_MODEL": "claude-sonnet-5-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}')} /></pre>
                       <p set:html={L('把 <code>sk-你的API令牌</code> 改成你在上方「获取 API 密钥」里生成的令牌，保存后关闭。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above, then save and close.')} />
                     </div>
                       <p><b>{L('3. 验证', '3. Verify')}</b></p>
@@ -515,7 +516,7 @@ npm i -g @anthropic-ai/claude-code</code></pre>
                       <pre><code>mkdir -p "$HOME/.claude" && open -e "$HOME/.claude/settings.json"   # macOS
 mkdir -p "$HOME/.claude" && xdg-open "$HOME/.claude/settings.json"  # Linux</code></pre>
                       <p set:html={L('在打开的文本编辑器里粘贴以下内容，把 <code>sk-你的API令牌</code> 改成你自己的令牌，保存后关闭：', 'Paste the following in the editor that opens, change <code>sk-your-key</code> to your own token, then save and close:')} />
-                      <pre><code set:html={L('{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-你的API令牌",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}', '{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-your-key",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}')} /></pre>
+                      <pre><code set:html={L('{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-你的API令牌",\n    "ANTHROPIC_MODEL": "claude-sonnet-5-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}', '{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-your-key",\n    "ANTHROPIC_MODEL": "claude-sonnet-5-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}')} /></pre>
                     </div>
                     <div class="cfg-used-only" hidden>
                       <p><b>{L('1. 打开配置目录', '1. Open the config folder')}</b></p>
@@ -523,7 +524,7 @@ mkdir -p "$HOME/.claude" && xdg-open "$HOME/.claude/settings.json"  # Linux</cod
 mkdir -p "$HOME/.claude" && xdg-open "$HOME/.claude/settings.json"  # Linux</code></pre>
                       <p><b>{L('2. 修改 settings.json', '2. Edit settings.json')}</b></p>
                       <p>{L('把文件内容替换为下面整段（已有就只改令牌一行）：', 'Replace the file content with the block below (or just update the token line):')}</p>
-                      <pre><code set:html={L('{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-你的API令牌",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}', '{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-your-key",\n    "ANTHROPIC_MODEL": "claude-sonnet-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}')} /></pre>
+                      <pre><code set:html={L('{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-你的API令牌",\n    "ANTHROPIC_MODEL": "claude-sonnet-5-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}', '{\n  "env": {\n    "ANTHROPIC_BASE_URL": "https://llm.55aaseclab.com",\n    "ANTHROPIC_AUTH_TOKEN": "sk-your-key",\n    "ANTHROPIC_MODEL": "claude-sonnet-5-5",\n    "ANTHROPIC_SMALL_FAST_MODEL": "claude-haiku-5-5"\n  }\n}')} /></pre>
                       <p set:html={L('把 <code>sk-你的API令牌</code> 改成你在上方「获取 API 密钥」里生成的令牌，保存后关闭。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above, then save and close.')} />
                     </div>
                       <p><b>{L('3. 验证', '3. Verify')}</b></p>
@@ -537,6 +538,54 @@ mkdir -p "$HOME/.claude" && xdg-open "$HOME/.claude/settings.json"  # Linux</cod
                   )}</code></pre>
                       </div>
                   </div>
+                </div>
+<div class="harness-panel" id="harness-claudeapp">
+                    <div class="os-panel active" id="os-win">
+                      <div class="cfg-install">
+                      <p><b>{L('1. 下载并安装 Claude 桌面应用', '1. Download and install the Claude desktop app')}</b></p>
+                      <p set:html={L('前往官方下载页 <a href="https://claude.ai/download" target="_blank">claude.ai/download</a>，选择 Windows 版下载并安装。下载与安装需要能访问 claude.ai 的网络环境。', 'Go to the official download page <a href="https://claude.ai/download" target="_blank">claude.ai/download</a>, download the Windows installer and install. Downloading requires access to claude.ai.')} />
+                      <p>{L('安装后打开应用，停在登录页即可，无需先登录。', 'Open the app after installing — stay on the sign-in screen; no need to sign in first.')}</p>
+                      </div>
+                      <div>
+                      <p><b>{L('2. 开启开发者模式并配置 55AA 网关', '2. Enable Developer Mode and configure the 55AA gateway')}</b></p>
+                      <p set:html={L('在登录页点击左上角 <code>☰</code>，选择 <code>Help → Troubleshooting → Enable Developer Mode</code>，然后打开 <code>Developer → Configure Third-Party Inference…</code>。', 'On the sign-in screen click <code>☰</code> (upper-left), choose <code>Help → Troubleshooting → Enable Developer Mode</code>, then open <code>Developer → Configure Third-Party Inference…</code>.')} />
+                      <p>{L('按下面填写 Connection：', 'Fill in the Connection fields as follows:')}</p>
+                      <pre><code>{L(
+                        'Inference provider: Gateway\nCredential kind: Static API key\nGateway base URL: https://llm.55aaseclab.com\nGateway API key: sk-你的API令牌\nGateway auth scheme: Bearer',
+                        'Inference provider: Gateway\nCredential kind: Static API key\nGateway base URL: https://llm.55aaseclab.com\nGateway API key: sk-your-key\nGateway auth scheme: Bearer'
+                      )}</code></pre>
+                      <p set:html={L('把 <code>sk-你的API令牌</code> 改成你在上方「获取 API 密钥」里生成的令牌。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above.')} />
+                      </div>
+                      <div>
+                      <p><b>{L('3. 测试并验证', '3. Test and verify')}</b></p>
+                      <p set:html={L('点击 <code>Test model discovery</code>，确认能发现 <code>claude-sonnet-5-5</code>。点击 <code>Apply Changes</code> 并重启应用；如出现配置选择，选刚保存的第三方配置。', 'Click <code>Test model discovery</code> and confirm <code>claude-sonnet-5-5</code> appears. Click <code>Apply Changes</code> and restart the app; if prompted, choose the third-party configuration you just saved.')} />
+                      <p set:html={L('进入 <code>Code</code>，新建本地会话，选择 <code>claude-sonnet-5-5</code> 并发送一条消息。收到回复后，到 55AA 控制台的「使用日志」确认有对应请求，即配置成功。', 'Open <code>Code</code>, start a local session, select <code>claude-sonnet-5-5</code>, and send a message. Once you get a reply, confirm the request appears in the 55AA dashboard\'s Usage Logs — that means it works.')} />
+                      <p>{L('可用模型：claude-opus-5-5、claude-sonnet-5-5、claude-fable-5-2、claude-haiku-5-5。', 'Available models: claude-opus-5-5, claude-sonnet-5-5, claude-fable-5-2, claude-haiku-5-5.')}</p>
+                      </div>
+                    </div>
+                    <div class="os-panel" id="os-unix">
+                      <div class="cfg-install">
+                      <p><b>{L('1. 下载并安装 Claude 桌面应用', '1. Download and install the Claude desktop app')}</b></p>
+                      <p set:html={L('前往官方下载页 <a href="https://claude.ai/download" target="_blank">claude.ai/download</a>，选择 macOS / Linux 版下载并安装。下载与安装需要能访问 claude.ai 的网络环境。', 'Go to the official download page <a href="https://claude.ai/download" target="_blank">claude.ai/download</a>, download the macOS / Linux build and install. Downloading requires access to claude.ai.')} />
+                      <p>{L('安装后打开应用，停在登录页即可，无需先登录。', 'Open the app after installing — stay on the sign-in screen; no need to sign in first.')}</p>
+                      </div>
+                      <div>
+                      <p><b>{L('2. 开启开发者模式并配置 55AA 网关', '2. Enable Developer Mode and configure the 55AA gateway')}</b></p>
+                      <p set:html={L('macOS：从顶部菜单栏进入 <code>Help</code>；Linux：从登录页左上角 <code>☰</code> 菜单进入 <code>Help</code>。选择 <code>Troubleshooting → Enable Developer Mode</code>，然后打开 <code>Developer → Configure Third-Party Inference…</code>。', 'macOS: open <code>Help</code> from the top menu bar; Linux: open <code>Help</code> from the <code>☰</code> menu on the sign-in screen. Choose <code>Troubleshooting → Enable Developer Mode</code>, then open <code>Developer → Configure Third-Party Inference…</code>.')} />
+                      <p>{L('按下面填写 Connection：', 'Fill in the Connection fields as follows:')}</p>
+                      <pre><code>{L(
+                        'Inference provider: Gateway\nCredential kind: Static API key\nGateway base URL: https://llm.55aaseclab.com\nGateway API key: sk-你的API令牌\nGateway auth scheme: Bearer',
+                        'Inference provider: Gateway\nCredential kind: Static API key\nGateway base URL: https://llm.55aaseclab.com\nGateway API key: sk-your-key\nGateway auth scheme: Bearer'
+                      )}</code></pre>
+                      <p set:html={L('把 <code>sk-你的API令牌</code> 改成你在上方「获取 API 密钥」里生成的令牌。', 'Change <code>sk-your-key</code> to the token you generated in "Get API Keys" above.')} />
+                      </div>
+                      <div>
+                      <p><b>{L('3. 测试并验证', '3. Test and verify')}</b></p>
+                      <p set:html={L('点击 <code>Test model discovery</code>，确认能发现 <code>claude-sonnet-5-5</code>。点击 <code>Apply Changes</code> 并重启应用；如出现配置选择，选刚保存的第三方配置。', 'Click <code>Test model discovery</code> and confirm <code>claude-sonnet-5-5</code> appears. Click <code>Apply Changes</code> and restart the app; if prompted, choose the third-party configuration you just saved.')} />
+                      <p set:html={L('进入 <code>Code</code>，新建本地会话，选择 <code>claude-sonnet-5-5</code> 并发送一条消息。收到回复后，到 55AA 控制台的「使用日志」确认有对应请求，即配置成功。', 'Open <code>Code</code>, start a local session, select <code>claude-sonnet-5-5</code>, and send a message. Once you get a reply, confirm the request appears in the 55AA dashboard\'s Usage Logs — that means it works.')} />
+                      <p>{L('可用模型：claude-opus-5-5、claude-sonnet-5-5、claude-fable-5-2、claude-haiku-5-5。', 'Available models: claude-opus-5-5, claude-sonnet-5-5, claude-fable-5-2, claude-haiku-5-5.')}</p>
+                      </div>
+                    </div>
                 </div>
                 <div class="harness-panel" id="harness-workbuddy">
                     <div class="cfg-install">
