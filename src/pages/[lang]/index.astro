@@ -169,7 +169,7 @@ const T = {
                         <button class="cfg-chip active" data-dim="tool" data-val="codex"><img src="/icons/codex.png" width="16" height="16" alt="" class="harness-icon-img" /> Codex</button>
                         <button class="cfg-chip" data-dim="tool" data-val="opencode"><img src="/icons/opencode.png" width="16" height="16" alt="" class="harness-icon-img" /> OpenCode</button>
                         <button class="cfg-chip" data-dim="tool" data-val="workbuddy"><img src="/icons/workbuddy.svg" width="16" height="16" alt="" class="harness-icon-img" /> WorkBuddy</button>
-                        <button class="cfg-chip" data-dim="tool" data-val="claude"><img src="/icons/claude.svg" width="16" height="16" alt="" class="harness-icon-img" /> Claude Code</button>
+                        <button class="cfg-chip" data-dim="tool" data-val="claude"><img src="/icons/claude.svg" width="16" height="16" alt="" class="harness-icon-img" /> Claude Code CLI</button>
                         <button class="cfg-chip" data-dim="tool" data-val="claudeapp"><img src="/icons/claude.svg" width="16" height="16" alt="" class="harness-icon-img" /> Claude Code App</button>
                       </div>
                       <div class="cfg-row">
@@ -468,7 +468,7 @@ xdg-open "$HOME/.config/opencode/opencode.json"  # Linux</code></pre>
                   <div class="harness-panel" id="harness-claude">
                   <div class="os-panel active" id="os-win">
                       <div class="cfg-install">
-                      <p><b>{L('1. 安装 Claude Code', '1. Install Claude Code')}</b></p>
+                      <p><b>{L('1. 安装 Claude Code CLI', '1. Install Claude Code CLI')}</b></p>
                       <p set:html={L('① 打开 <a href="https://nodejs.org/zh-cn/download">nodejs.org/zh-cn/download</a>，点击「Windows 安装程序（MSI）」下载并安装。', '① Open <a href="https://nodejs.org/en/download">nodejs.org/en/download</a>, click "Windows Installer (.msi)" to download and install.')} />
                       <p set:html={L('② 按 <code>Win + R</code>，输入 <code>cmd</code>，回车，先设置国内镜像（一次性）：', '② Press <code>Win + R</code>, type <code>cmd</code>, hit Enter, then set the CN registry (one-time):')} />
                       <pre><code>npm config set registry https://registry.npmmirror.com</code></pre>
@@ -506,7 +506,7 @@ xdg-open "$HOME/.config/opencode/opencode.json"  # Linux</code></pre>
                   </div>
                   <div class="os-panel" id="os-unix">
                       <div class="cfg-install">
-                      <p><b>{L('1. 安装 Claude Code', '1. Install Claude Code')}</b></p>
+                      <p><b>{L('1. 安装 Claude Code CLI', '1. Install Claude Code CLI')}</b></p>
                       <p>{L('打开终端，先设置国内镜像（一次性），再安装：', 'Open a terminal, set the CN registry (one-time), then install:')}</p>
                       <pre><code>npm config set registry https://registry.npmmirror.com
 npm i -g @anthropic-ai/claude-code</code></pre>
