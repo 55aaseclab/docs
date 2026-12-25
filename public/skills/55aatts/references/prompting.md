@@ -15,6 +15,15 @@ requests you can adapt, see [sample prompts](sample-prompts.md).
    style and pacing only when they matter. One or two short sentences usually
    suffice. Omit the field for the voice's default delivery.
 
+## Use a reference voice
+
+Start with a clean 3–10 second authorized recording of one speaker. When
+you know the exact words in the clip, provide them as its reference
+transcript. When you want to direct the new reading, give one short delivery
+instruction instead. Put the new script in `input` and audition a few
+sentences before generating the full narration. Reuse the same recording and
+mode across clips with the same narrator. [Reference format](speech-api.md#reference-recording)
+
 ## Direct the performance
 
 - Use audible directions. “用普通话自然朗读，语速稍慢，句尾稍停。” describes
