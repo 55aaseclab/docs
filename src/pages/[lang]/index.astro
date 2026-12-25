@@ -585,14 +585,14 @@ API Key：{lang === 'zh' ? 'sk-你的API令牌' : 'sk-your-key'}
                       <p><b><span data-skill-step>3</span>.1 {L('安装生图技能 55aaimagegen', 'Install the image skill 55aaimagegen')}</b><br/>
                       {L('把下面的提示词原样发给你的 AI 工具，它会自动下载并安装技能（工具请求写入技能目录时请批准）。安装后在对话里直接说「画一张……」即可生成图片，技能会自动从你当前工具的配置里找到 API 密钥。', 'Paste the prompt below verbatim into your AI tool — it downloads and installs the skill automatically (approve the write when the tool asks to save into its skill directory). Afterwards just say "draw ..." in the chat; the skill finds your API key from the tool you are using.')}</p>
                       <pre><code>{L(
-                        '请安装 55AA 生图技能：GitHub 源：https://github.com/55aaseclab/docs/tree/main/public/skills/55aaimagegen（SKILL.md + references/；安装为技能名 55aaimagegen。）若安装器不支持子目录，则获取该目录下全部文件（SKILL.md、references/prompting.md、references/sample-prompts.md、references/image-api.md），保持相对目录结构写入你的技能目录。完成后告诉我如何触发它。',
-                        'Install the 55AA image-generation skill: GitHub source: https://github.com/55aaseclab/docs/tree/main/public/skills/55aaimagegen (SKILL.md + references/; install as skill name 55aaimagegen.) If the installer does not support subdirectories, fetch all files in that directory (SKILL.md, references/prompting.md, references/sample-prompts.md, references/image-api.md) and write them into your skill directory preserving the relative folder structure. When done, tell me how to trigger it.'
+                        '请安装 55AA 生图技能：GitHub 源：https://github.com/55aaseclab/docs/tree/main/public/skills/55aaimagegen（安装完整目录，保留 SKILL.md、references/ 和 scripts/ 的相对路径。）若安装器不支持子目录，则获取该目录下全部文件（SKILL.md、references/prompting.md、references/sample-prompts.md、references/image-api.md、scripts/image-request.py），保持相对目录结构写入你的技能目录。完成后告诉我如何触发它。',
+                        'Install the 55AA image-generation skill: GitHub source: https://github.com/55aaseclab/docs/tree/main/public/skills/55aaimagegen Install the complete directory with SKILL.md, references/, and scripts/. If the installer does not support subdirectories, fetch all files in that directory (SKILL.md, references/prompting.md, references/sample-prompts.md, references/image-api.md, scripts/image-request.py) and write them into your skill directory preserving the relative folder structure. When done, tell me how to trigger it.'
                       )}</code></pre>
                       <p><a href="/skills/55aaimagegen/SKILL.md">{L('查看技能说明', 'Read the skill instructions')}</a></p>
                     </div>
                     <div class="step-faq skill-install" id="55aatts">
                       <p><b><span data-skill-step>3</span>.2 {L('安装语音合成技能 55aatts', 'Install the speech skill 55aatts')}</b><br/>
-                      {L('在网关创建 API 密钥时选择 audio 分组。把下面的提示词发给已接入 55AA 网关的 AI 工具，可用内置音色或上传有授权的参考录音生成旁白。', 'Select the audio group when creating a gateway API key. Send the prompt below to your connected AI tool to generate narration with a built-in voice or an authorized reference recording.')}</p>
+                      {L('托管 Paseo 工作区直接使用 55aatts。独立运行时使用 audio 分组密钥。可用内置音色或授权参考录音生成旁白。', 'Use 55aatts directly in a hosted Paseo workspace. For standalone use, select the audio group when creating an API key. Generate narration with a built-in voice or an authorized reference recording.')}</p>
                       <pre><code>{L(
                         '请从 https://github.com/55aaseclab/docs/tree/main/public/skills/55aatts 安装语音合成技能 55aatts，安装完整目录，保留 SKILL.md、references/ 和 scripts/ 的相对路径。完成后告诉我如何用它把文稿转成 WAV 旁白。',
                         'Install the 55aatts speech skill from https://github.com/55aaseclab/docs/tree/main/public/skills/55aatts. Install the full folder, preserving SKILL.md, references/, and scripts/. Then show me how to turn a script into WAV narration.'
@@ -603,8 +603,8 @@ API Key：{lang === 'zh' ? 'sk-你的API令牌' : 'sk-your-key'}
                       <p><b><span data-skill-step>3</span>.3 {L('安装视频制作技能 55aavideogen', 'Install the video production skill 55aavideogen')}</b><br/>
                       {L('在托管 Paseo 工作区直接调用 55aavideogen。其他环境按下方提示安装完整技能目录，再用 HyperFrames 制作讲解、产品演示和数据视频。旁白使用 55aatts。', 'Use 55aavideogen in a hosted Paseo workspace. Elsewhere, install the complete skill directory using the prompt below. Make explainers, product demos, and data videos in HyperFrames with narration from 55aatts.')}</p>
                       <pre><code>{L(
-                        '请从 https://github.com/55aaseclab/docs/tree/main/public/skills/55aavideogen 安装 55aavideogen，保留 SKILL.md 和 references/ 的相对路径。读取技能中的项目准备说明，然后向我展示一个视频制作示例。',
-                        'Install 55aavideogen from https://github.com/55aaseclab/docs/tree/main/public/skills/55aavideogen. Preserve SKILL.md and references/. Read the project setup guidance, then show me a video production example.'
+                        '请从 https://github.com/55aaseclab/docs/tree/main/public/skills/55aavideogen 安装 55aavideogen，保留 SKILL.md、references/ 和 scripts/ 的相对路径。读取技能中的项目准备说明，然后向我展示一个视频制作示例。',
+                        'Install 55aavideogen from https://github.com/55aaseclab/docs/tree/main/public/skills/55aavideogen. Preserve SKILL.md, references/, and scripts/. Read the project setup guidance, then show me a video production example.'
                       )}</code></pre>
                       <p><a href="/skills/55aavideogen/SKILL.md">{L('查看技能说明', 'Read the skill instructions')}</a> · <a href="/skills/55aavideogen/references/sample-prompts.md">{L('查看示例提示词', 'See sample prompts')}</a></p>
                     </div>

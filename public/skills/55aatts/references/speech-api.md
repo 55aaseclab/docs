@@ -1,9 +1,10 @@
 # 55AA Speech API
 
-Send an authenticated JSON request to
-`POST https://llm.55aaseclab.com/v1/tasks/cosyvoice3` with a 55AA API key
-from the `audio` group. The bundled client submits, polls and downloads in
-one command. [Python client](../scripts/speak.py)
+Send JSON to \`POST /v1/tasks/cosyvoice3\`. Standalone requests go to
+\`https://llm.55aaseclab.com\` with an \`audio\`-group key. The bundled
+client automatically uses the trusted proxy when it runs inside a
+managed Paseo workspace. Run \`speak.py --check\` to check audio access.
+[Python client](../scripts/speak.py)
 
 The gateway charges ¥1 per 10,000 Unicode characters of `input` at
 acceptance and refunds terminal failures. Reference audio, the reference
@@ -63,11 +64,11 @@ ffmpeg -n -i recording.m4a -t 8 -ac 1 -ar 24000 -c:a pcm_s16le reference.wav
 ## Task status and WAV download
 
 1. Save `task_id` from the accepted submission response.
-2. Poll `GET /v1/tasks/{task_id}` with your gateway key. `status` shows
+2. Poll `GET /v1/tasks/{task_id}` with the same authenticated context. `status` shows
    whether the job is waiting (`NOT_START`, `SUBMITTED`, `QUEUED`) or running
    (`IN_PROGRESS`). On `FAILURE`, check `fail_reason` or Task Logs.
 3. On `SUCCESS`, use `GET /v1/tasks/{task_id}/artifacts/audio/content` with
-   your gateway key to download the WAV. The artifact listing is at
+   your gateway key to download the WAV. The standalone artifact listing is at
    `GET /v1/tasks/{task_id}/artifacts`.
 
 The WAV is 24 kHz mono 16-bit PCM. Download it within 24 hours of completion.
@@ -82,7 +83,7 @@ locally as needed.
 | HTTP status | What to check |
 | --- | --- |
 | `400` | Invalid request, fields, voice, recording format, speed, or text length. Correct the input before retrying. |
-| `401` / `403` | Check the 55AA API key and confirm it belongs to the `audio` group. |
+| `401` / `403` | Check the workspace audio permissions or the standalone `audio` key. |
 | `404` | API path, model or task ID. Check which account submitted the task and when its result expired. |
 | `413` | Body size. Check the 1 MiB reference limit and text limits. |
 | `429` | Gateway rate limit or full queue. Office runs one synthesis at a time and accepts up to four waiting tasks. Follow `Retry-After` when present and retry after a delay within a bounded retry budget. |

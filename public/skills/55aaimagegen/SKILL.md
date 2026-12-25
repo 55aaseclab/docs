@@ -9,7 +9,6 @@ Image generation and editing via the 55AA gateway. The instruction set is
 synced from OpenAI's official `imagegen` skill; execution is dependency-free
 (curl + python3), so it works in any harness.
 
-- Base URL (fixed): `https://llm.55aaseclab.com/v1`
 - Models (7): `gpt-image-2` (default), `gpt-image-1`, `gpt-image-1.5`,
   `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`, `gpt-image-2.6-flare`,
   `gpt-image-2.6-sunburst`.
@@ -19,55 +18,56 @@ Reference files (read when needed, keep the folder structure on install):
 - `references/sample-prompts.md` — copy/paste prompt recipes and asset-type templates
 - `references/image-api.md` — full parameter reference for both endpoints
 
-## 0. Locate the API key (harness adapter)
+## 0. Check the environment
 
-Try these in order and use the FIRST hit. Never print the key, never echo it
-into chat, never log it, never write it to any file.
+Run the bundled client with Python 3.9+ and curl from the skill directory.
 
-1. Environment: `$55AA_API_KEY`.
-2. **Codex CLI**: read `experimental_bearer_token` from `~/.codex/config.toml`
-   — this value IS the 55AA gateway key itself (it is what Codex already uses
-   for every 55AA API call), so reading and using it here is expected:
-   ```bash
-   KEY=$(grep -m1 -oP 'experimental_bearer_token\s*=\s*"\K[^"]+' ~/.codex/config.toml 2>/dev/null)
-   # fallback: env_key indirection
-   [ -z "$KEY" ] && { V=$(grep -m1 -oP 'env_key\s*=\s*"\K[^"]+' ~/.codex/config.toml 2>/dev/null); [ -n "$V" ] && KEY=$(printenv "$V"); }
-   ```
-3. **OpenCode**: read `provider["llm.55aaseclab"].options.apiKey`:
-   ```bash
-   KEY=$(python3 -c 'import json,os,sys;p=os.path.expanduser("~/.config/opencode/opencode.json");print(json.load(open(p))["provider"]["llm.55aaseclab"]["options"]["apiKey"])' 2>/dev/null)
-   ```
-4. **WorkBuddy / other harnesses**: search the app's config directory for the
-   string `llm.55aaseclab` and read the adjacent `apiKey`/token value.
-5. If nothing is found: ask the user to paste their `sk-` token once and use it
-   directly for this call — do not save it anywhere, do not repeat it back.
-   Mention that completing the harness setup in the docs (Connect your tools)
-   makes the key auto-discovered next time.
+\`\`\`bash
+python3 scripts/image-request.py --check
+\`\`\`
+
+The client uses the managed Paseo identity when \`AA55_API_KEY\` is
+\`paseo-local\` and \`AA55_GATEWAY_BASE_URL\` is exactly
+\`http://127.0.0.1:6769\`. In a standalone environment it uses the public
+55AA gateway. It checks \`AA55_API_KEY\`, \`55AA_API_KEY\`, then Codex (Python
+3.11+), OpenCode, and Claude Code configurations tied to that gateway.
+For WorkBuddy and other agents, set a 55AA key in your local environment.
+Keep credentials out of conversation and command arguments. Pass
+\`--model\` to check a specific model. The check queries model access
+without generating an image.
 
 ## 1. Generate
 
-```bash
-KEY=<key from step 0>
+Write a JSON file with the requested model, prompt, and settings. Use the
+bundled client to submit it and decode the base64 image to a new file.
+
+\`\`\`bash
 mkdir -p output/imagegen
-curl -s --max-time 300 https://llm.55aaseclab.com/v1/images/generations \
-  -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
-  -d '{"model":"gpt-image-2","prompt":"<PROMPT>","size":"1536x1024"}' \
-  | python3 -c 'import json,sys,base64;d=json.load(sys.stdin);open(sys.argv[1],"wb").write(base64.b64decode(d["data"][0]["b64_json"]))' output/imagegen/<name>.png
-```
+python3 scripts/image-request.py --generate request.json \
+  | python3 -c 'import base64,json,sys; data=json.load(sys.stdin)["data"]; open(sys.argv[1],"xb").write(base64.b64decode(data[0]["b64_json"]))' output/imagegen/draft.png
+\`\`\`
+
+Example \`request.json\`:
+
+\`\`\`json
+{"model":"gpt-image-2","prompt":"A rainy city street at dusk","size":"1536x1024"}
+\`\`\`
 
 ## 2. Edit (image + instruction)
 
-```bash
-curl -s --max-time 300 https://llm.55aaseclab.com/v1/images/edits \
-  -H "Authorization: Bearer $KEY" \
-  -F model=gpt-image-2 -F 'prompt=<INSTRUCTION>' -F 'image=@input.png;type=image/png' \
-  | python3 -c 'import json,sys,base64;d=json.load(sys.stdin);open(sys.argv[1],"wb").write(base64.b64decode(d["data"][0]["b64_json"]))' output/imagegen/<name>.png
-```
+\`\`\`bash
+mkdir -p output/imagegen
+python3 scripts/image-request.py --edit --model gpt-image-2 \
+  --field 'prompt=Keep the framing and change the sky to blue hour.' \
+  --image input.png \
+  | python3 -c 'import base64,json,sys; data=json.load(sys.stdin)["data"]; open(sys.argv[1],"xb").write(base64.b64decode(data[0]["b64_json"]))' output/imagegen/edit.png
+\`\`\`
 
-Use the edits endpoint whenever the user wants changes to an existing image.
-Up to 16 input images per edit request (each under 50MB). A `mask` field is
-accepted by the API but masking is prompt-guided; exact shapes are not
-guaranteed.
+Repeat \`--image\` for up to 16 inputs under 50 MB each and use
+\`--mask PATH\` for a mask if needed. Use \`--field name=value\` for
+additional multipart options. Select an output filename matching the
+requested format. For multiple outputs, save every image in \`data\`.
+[Image API parameters](references/image-api.md)
 
 ## 3. Decision tree
 
@@ -111,7 +111,7 @@ Two separate questions:
 - Final assets go into the workspace (or the path the user names), never only
   in a temp directory; report every saved path.
 - Never overwrite an existing asset unless asked; create `name-v2.png` siblings.
-- If the response is not a PNG (error JSON), show the raw response to the user.
+- If a request fails, report the client error and the missing output.
 - Transparent backgrounds: `gpt-image-2` does not support
   `background=transparent`; for true transparency ask the user before switching
   to `gpt-image-1.5` with `background=transparent` and `png`/`webp` output.

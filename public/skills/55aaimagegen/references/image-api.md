@@ -1,7 +1,9 @@
 # Image API quick reference
 
-Parameter reference for both endpoints of the 55AA gateway image API. The base
-URL is fixed: `https://llm.55aaseclab.com/v1`.
+Parameter reference for both image endpoints. The bundled client selects
+the managed Paseo proxy or the public gateway using the environment check.
+The standalone base URL is \`https://llm.55aaseclab.com/v1\`.
+[Client and preflight](../SKILL.md#0-check-the-environment)
 
 ## Endpoints
 - Generate: `POST /v1/images/generations` (JSON body)
@@ -78,5 +80,4 @@ Square images are typically fastest to generate.
 - If a request fails because a specific option is unsupported by the selected
   model, retry without that option only when the option is not required by the
   user; otherwise explain the tradeoff and ask.
-- If the response contains an error JSON instead of `data[]`, show it to the
-  user as-is.
+- If the client reports an error, include the status and the operation that failed.
