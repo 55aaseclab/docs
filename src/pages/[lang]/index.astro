@@ -645,6 +645,15 @@ API Key：{lang === 'zh' ? 'sk-你的API令牌' : 'sk-your-key'}
                   <p><b>{L('想切换回官方 Codex？', 'Want to switch back to official Codex?')}</b><br/>{L('把 config.toml 里 55AA 的配置段与 model_provider 行注释掉（行首加 #，别删），保存后重启 Codex 或 VS Code——官方默认即恢复。想切回 55AA：取消注释，再重启一次。', 'Comment out the 55AA block and the model_provider line in config.toml (prefix with #, do not delete), save, then restart Codex or VS Code — official defaults resume. To switch back to 55AA: uncomment and restart again.')}</p>
                   </div>
                   </div>
+                  <div class="step-faq skill-install" id="55aatts">
+                    <p><b>{L('安装语音合成技能 55aatts', 'Install the speech skill 55aatts')}</b><br/>
+                    {L('把下面的提示词发给已接入 55AA 网关的 AI 工具。安装后可将中文或英文文稿生成为 WAV 旁白。', 'Send the prompt below to your AI tool after connecting it to the 55AA gateway. Use the skill to turn Chinese or English scripts into WAV narration.')}</p>
+                    <pre><code>{L(
+                      '请从 https://github.com/55aaseclab/docs/tree/main/public/skills/55aatts 安装语音合成技能 55aatts，保留 SKILL.md 和 scripts/speak.py 的相对目录结构。完成后告诉我如何用它把文稿转成 WAV 旁白。',
+                      'Install the 55aatts speech skill from https://github.com/55aaseclab/docs/tree/main/public/skills/55aatts. Preserve the relative paths of SKILL.md and scripts/speak.py. Then show me how to turn a script into WAV narration.'
+                    )}</code></pre>
+                    <p><a href="/skills/55aatts/SKILL.md">{L('查看技能说明', 'Read the skill instructions')}</a></p>
+                  </div>
 </Fragment>
               )}
               {st.faq && st.faq.length > 0 && (
