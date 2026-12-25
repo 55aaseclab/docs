@@ -15,13 +15,13 @@ for the current task and preserve their relative paths when installing the skill
 
 ## 0. Locate the 55AA API key
 
-Run [speak.py](scripts/speak.py) with Python 3.9 or later. It checks
+Create a 55AA API key in the `audio` group for CosyVoice 3. Run
+[speak.py](scripts/speak.py) with Python 3.9 or later. It checks
 `AA55_API_KEY`, `55AA_API_KEY`, then gateway-specific Codex, OpenCode, and
 Claude Code configurations, in that order. Codex TOML discovery requires
-Python 3.11 or later. Use a key in the `audio` group or a key that inherits
-the `default` user group. If discovery or authorization fails, ask the user
-to set an audio-capable key in their local environment. Keep the key out
-of chat, commands, and logs.
+Python 3.11 or later. Set `AA55_API_KEY` in the local environment to use
+the `audio` key ahead of any configured key. Keep the key out of chat,
+commands, and logs.
 
 ## 1. Prepare the script and choose a voice
 
