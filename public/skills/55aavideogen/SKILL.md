@@ -9,6 +9,24 @@ Turn a brief into an editable HyperFrames project and a verified MP4. Use the
 tools each scene needs. A clean interface capture or chart can carry a whole
 scene.
 
+## 0. Check the environment
+
+Run the bundled tool check before creating a project. It detects the
+managed Paseo environment and checks the local commands used for rendering
+and verification.
+
+```bash
+python3 scripts/check-environment.py
+```
+
+For narration to be generated, locate the installed `55aatts` client and
+pass `--speech /path/to/55aatts/scripts/speak.py`. If the brief calls for
+new generated images, pass `--image /path/to/55aaimagegen/scripts/image-request.py`.
+Each check uses the current session and creates no billable tasks. Audio
+already provided as a file only needs local media tools. If the narration
+check fails, report the specific blocker before promising a narrated
+export. Continue with a visual preview if the brief allows one.
+
 ## 1. Establish the edit
 
 Identify the audience, intended takeaway, runtime, canvas, language, and
@@ -21,10 +39,9 @@ multiple visual treatments. [Scene recipes](references/scene-recipes.md)
 
 ## 2. Set up the project
 
-Work in the requested project directory. Check `hyperframes --version`,
-`ffmpeg -version`, `ffprobe -version`, and `python3 --version`. In a hosted
-Paseo workspace, run `55aa-video-assets .` to stage the installed browser
-libraries. Keep assets, fonts, and footage local and project-relative.
+Work in the requested project directory. In a hosted Paseo workspace, run
+`55aa-video-assets .` to stage the installed browser libraries. For a
+standalone environment, use the project-local vendor distribution files. Keep assets, fonts, and footage local and project-relative.
 Retain the brief and the scene timing alongside the editable HTML/CSS/JS.
 [HyperFrames and visual libraries](references/hyperframes.md)
 
@@ -36,8 +53,7 @@ language and synthesize short, meaningful cues in order. Keep originals and
 task IDs. Set cue and scene times from actual WAV durations, including any
 intentional pauses. Deliver a UTF-8 SRT and render open captions when
 requested. Use the supplied narration for a recording-led edit and check
-cue boundaries against its audio. If an audio key is unavailable, report
-which narrated deliverables need it and continue any authorized visual work.
+cue boundaries against its audio.
 [Narration, captions, and export](references/narration-and-export.md)
 
 ## 4. Build the frame and motion

@@ -11,7 +11,7 @@ import re
 import sys
 import time
 from urllib.error import HTTPError, URLError
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 import wave
 
 try:
@@ -21,6 +21,9 @@ except ImportError:
 
 
 GATEWAY = "https://llm.55aaseclab.com"
+WORKSPACE_GATEWAY = "http://127.0.0.1:6769"
+WORKSPACE_CLIENT = "paseo-local"
+MODEL = "cosyvoice3"
 TASKS_PATH = "/v1/tasks"
 TASK_ID_PATTERN = re.compile(r"task_[A-Za-z0-9]{32}")
 REQUEST_TIMEOUT = 30
@@ -38,7 +41,7 @@ def gateway_key(token, base=GATEWAY):
     if base.rstrip("/") not in (GATEWAY, f"{GATEWAY}/v1"):
         return None
     token = token.strip()
-    if token in ("", "paseo-local") or any(char.isspace() for char in token):
+    if token in ("", WORKSPACE_CLIENT) or any(char.isspace() for char in token):
         return None
     return token
 
@@ -117,20 +120,37 @@ def find_key():
     )
 
 
+def select_gateway():
+    key = os.environ.get("AA55_API_KEY")
+    if (
+        key == WORKSPACE_CLIENT
+        and os.environ.get("AA55_GATEWAY_BASE_URL") == WORKSPACE_GATEWAY
+    ):
+        return WORKSPACE_GATEWAY, WORKSPACE_CLIENT
+    key = find_key()
+    if not key:
+        raise ValueError("Set AA55_API_KEY locally to a 55AA API key in the audio group.")
+    return GATEWAY, key
+
+
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, request, response, code, message, headers, new_url):
         return None
 
 
-def gateway_request(path, token, max_bytes, payload=None):
+def gateway_request(path, gateway, max_bytes, payload=None):
+    origin, token = gateway
     body = None if payload is None else json.dumps(payload, ensure_ascii=False).encode("utf-8")
     request = Request(
-        GATEWAY + path,
+        origin + path,
         data=body,
         headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
     )
+    handlers = [NoRedirect()]
+    if origin == WORKSPACE_GATEWAY:
+        handlers.append(ProxyHandler({}))
     try:
-        with build_opener(NoRedirect()).open(request, timeout=REQUEST_TIMEOUT) as response:
+        with build_opener(*handlers).open(request, timeout=REQUEST_TIMEOUT) as response:
             data = response.read(max_bytes + 1)
     except HTTPError as error:
         retry_after = error.headers.get("Retry-After", "")
@@ -140,21 +160,37 @@ def gateway_request(path, token, max_bytes, payload=None):
         error.close()
         raise ValueError(message) from None
     except (URLError, OSError):
-        raise ValueError("Could not complete the HTTPS request to the 55AA gateway.") from None
+        destination = "workspace model proxy" if origin == WORKSPACE_GATEWAY else "55AA gateway"
+        raise ValueError(f"Could not connect to the {destination}.") from None
     if len(data) > max_bytes:
         raise ValueError("The 55AA gateway response exceeded the size limit.")
     return data
 
 
-def task_json(path, token, payload=None):
-    data = gateway_request(path, token, MAX_JSON_BYTES, payload)
+def gateway_json(path, gateway, payload=None):
+    data = gateway_request(path, gateway, MAX_JSON_BYTES, payload)
     try:
         response = json.loads(data)
     except ValueError:
-        raise ValueError("The 55AA gateway did not return a readable task response.") from None
+        raise ValueError("The 55AA gateway did not return readable JSON.") from None
     if not isinstance(response, dict):
-        raise ValueError("The 55AA gateway did not return a task object.")
+        raise ValueError("The 55AA gateway did not return a JSON object.")
     return response
+
+
+def check_gateway(gateway):
+    origin, _ = gateway
+    hosted = origin == WORKSPACE_GATEWAY
+    environment = "hosted Paseo workspace" if hosted else "standalone"
+    hint = ("Check that the workspace has the current media tools and audio access."
+            if hosted else "Verify that the configured 55AA API key is in the audio group.")
+    try:
+        model = gateway_json(f"/v1/models/{MODEL}", gateway)
+        if model.get("id") != MODEL:
+            raise ValueError(f"The gateway did not list {MODEL} for this credential.")
+    except ValueError as error:
+        raise ValueError(f"Speech check failed in {environment}. {error} {hint}") from None
+    print(f"Ready for {MODEL} in {environment}. Gateway model access verified.")
 
 
 def encode_reference(path):
@@ -180,9 +216,9 @@ def encode_reference(path):
     return base64.b64encode(data).decode("ascii")
 
 
-def submit_task(text, voice, instructions, token, reference=None, reference_text=None):
+def submit_task(text, voice, instructions, gateway, reference=None, reference_text=None):
     payload = {
-        "model": "cosyvoice3",
+        "model": MODEL,
         "input": text,
         "voice": voice,
         "response_format": "wav",
@@ -193,25 +229,25 @@ def submit_task(text, voice, instructions, token, reference=None, reference_text
         payload["reference_audio"] = encode_reference(reference)
         if reference_text:
             payload["reference_text"] = reference_text
-    response = task_json(f"{TASKS_PATH}/cosyvoice3", token, payload)
+    response = gateway_json(f"{TASKS_PATH}/{MODEL}", gateway, payload)
     task_id = response.get("task_id")
     if not isinstance(task_id, str) or not TASK_ID_PATTERN.fullmatch(task_id):
         raise ValueError("The 55AA gateway did not return a valid speech task ID.")
     return task_id
 
 
-def fetch_wav(task_id, token):
+def fetch_wav(task_id, gateway):
     task_path = f"{TASKS_PATH}/{task_id}"
     deadline = time.monotonic() + WAIT_TIMEOUT
     previous_status = None
     while time.monotonic() < deadline:
-        response = task_json(task_path, token)
+        response = gateway_json(task_path, gateway)
         if response.get("task_id") != task_id:
             raise ValueError("The 55AA gateway returned a different speech task ID.")
         status = response.get("status")
         if status == "SUCCESS":
             # Build the content path locally and send credentials only to the gateway.
-            return gateway_request(f"{task_path}/artifacts/audio/content", token, MAX_WAV_BYTES)
+            return gateway_request(f"{task_path}/artifacts/audio/content", gateway, MAX_WAV_BYTES)
         if status == "FAILURE":
             raise ValueError("The speech task failed. See its details in Task Logs.")
         if not isinstance(status, str) or status not in PENDING_STATUSES:
@@ -244,7 +280,8 @@ def wav_duration(data):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", nargs="?", type=Path, help="UTF-8 narration file")
-    parser.add_argument("output", type=Path, help="New .wav file")
+    parser.add_argument("output", nargs="?", type=Path, help="New .wav file")
+    parser.add_argument("--check", action="store_true", help="Check audio access without submitting")
     parser.add_argument("--task-id", help="Wait for and download an existing task")
     parser.add_argument("--voice", choices=("demo", "demo-alt"))
     parser.add_argument("--instructions", help="Delivery directions")
@@ -252,6 +289,22 @@ def main():
     parser.add_argument("--reference-text", help="Exact words spoken in the reference WAV")
     args = parser.parse_args()
 
+    if args.check:
+        if any(value is not None for value in (
+            args.input, args.output, args.task_id, args.voice, args.instructions,
+            args.reference, args.reference_text,
+        )):
+            parser.error("Run --check by itself.")
+        try:
+            check_gateway(select_gateway())
+        except ValueError as error:
+            parser.exit(1, f"{error}\n")
+        return
+    # With --task-id, argparse treats the sole positional as the input.
+    if args.output is None and args.task_id:
+        args.input, args.output = None, args.input
+    if args.output is None:
+        parser.error("Provide an output WAV path.")
     if (args.input is None) == (args.task_id is None):
         parser.error("Provide a narration file or --task-id.")
     if args.task_id is not None:
@@ -283,9 +336,7 @@ def main():
         if args.output.exists():
             parser.error("The output file already exists. Choose a new path.")
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        token = find_key()
-        if not token:
-            parser.error("Set AA55_API_KEY to a 55AA API key in the audio group.")
+        gateway = select_gateway()
         if args.input is not None:
             text = args.input.read_text(encoding="utf-8")
             if not text.strip() or len(text) > 1000 or "\x00" in text:
@@ -296,12 +347,12 @@ def main():
                 text,
                 args.voice or "demo",
                 args.instructions,
-                token,
+                gateway,
                 args.reference,
                 args.reference_text,
             )
         print(f"Speech task ID: {task_id}", file=sys.stderr, flush=True)
-        audio = fetch_wav(task_id, token)
+        audio = fetch_wav(task_id, gateway)
         duration = wav_duration(audio)
         with args.output.open("xb") as output:
             output.write(audio)

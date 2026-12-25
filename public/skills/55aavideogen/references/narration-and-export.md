@@ -7,8 +7,9 @@
    deliverable as two speech tracks or two exports when both languages are
    requested, so their cues can follow the actual audio independently.
 2. Run the installed `55aatts` script on the cue text. Reuse its task ID to
-   retrieve an accepted clip after an interruption. Keep the `audio`-group
-   key in the local environment and out of HTML, arguments, and logs.
+   retrieve an accepted clip after an interruption. Managed Paseo uses its
+   workspace identity. For standalone use, load an `audio`-group key in
+   the local environment.
    Reuse the same voice and delivery for a coherent track.
    [55aatts instructions](https://docs.55aaseclab.com/skills/55aatts/SKILL.md)
 3. Measure each WAV. Begin the next cue at the previous cue's measured end
