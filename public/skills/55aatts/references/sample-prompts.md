@@ -40,6 +40,19 @@ Open the project and select the draft you want to edit.
 When the preview is ready, play it once before you export.
 ```
 
+## 上传参考录音生成自定义旁白
+
+```text
+用 55aatts 把下面的文稿合成为 custom-intro.wav。
+我已获授权使用工作区的 reference.wav，请把它作为参考录音上传。
+录音里的原话是「先打开项目，再查看最近编辑的草稿。」
+新旁白内容是「欢迎回来。打开草稿，即可继续编辑。」
+完成后给我任务 ID、WAV 路径和实际时长。
+```
+
+把参考录音原话交给 `--reference-text`。如果要指定新旁白的语速或语气，
+用 `--instructions` 描述读法即可。两项选一项。
+
 ## 视频分镜和字幕
 
 ```text
@@ -75,4 +88,9 @@ python3 scripts/speak.py "$tts_sample_dir/narration.txt" \
   "$tts_sample_dir/demo-alt.wav" --voice demo-alt --instructions "$delivery"
 ```
 
-脚本会打印每个文件的保存路径和实际时长。
+脚本会打印每个任务的 ID、音频保存路径和实际时长。等待中断时，把任务
+ID 填入下面的命令继续等待或取件。也可以在网关控制台的「任务日志」查看。
+
+```bash
+python3 scripts/speak.py --task-id "$task_id" "$tts_sample_dir/demo.wav"
+```
