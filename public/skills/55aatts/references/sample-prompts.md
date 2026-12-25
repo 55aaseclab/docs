@@ -74,7 +74,7 @@ When the preview is ready, play it once before you export.
 
 ## 在终端生成两份试听 WAV
 
-在 `55aatts` 技能目录运行下列命令，使用已配置的 55AA 网关凭据。
+在 `55aatts` 技能目录运行下列命令，使用 `audio` 分组的 55AA API 密钥。
 两条请求串行执行，第二条在第一条成功后发出。
 
 ```bash

@@ -25,7 +25,7 @@ TASKS_PATH = "/v1/tasks"
 TASK_ID_PATTERN = re.compile(r"task_[A-Za-z0-9]{32}")
 REQUEST_TIMEOUT = 30
 POLL_INTERVAL = 5
-WAIT_TIMEOUT = 60 * 60
+WAIT_TIMEOUT = 90 * 60
 MAX_JSON_BYTES = 64 * 1024
 MAX_WAV_BYTES = 32 * 1024 * 1024
 MAX_REFERENCE_BYTES = 1024 * 1024
@@ -220,7 +220,7 @@ def fetch_wav(task_id, token):
             print(f"{task_id} {status}", file=sys.stderr, flush=True)
             previous_status = status
         time.sleep(POLL_INTERVAL)
-    raise ValueError("Stopped waiting for the speech task after one hour.")
+    raise ValueError("Stopped waiting for the speech task after 90 minutes.")
 
 
 def wav_duration(data):
@@ -285,7 +285,7 @@ def main():
         args.output.parent.mkdir(parents=True, exist_ok=True)
         token = find_key()
         if not token:
-            parser.error("Set AA55_API_KEY to a 55AA key with audio access.")
+            parser.error("Set AA55_API_KEY to a 55AA API key in the audio group.")
         if args.input is not None:
             text = args.input.read_text(encoding="utf-8")
             if not text.strip() or len(text) > 1000 or "\x00" in text:

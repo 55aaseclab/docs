@@ -1,10 +1,9 @@
 # 55AA Speech API
 
 Send an authenticated JSON request to
-`POST https://llm.55aaseclab.com/v1/tasks/cosyvoice3` using a 55AA key with
-access to `cosyvoice3`. Select the `audio` group or use a key inheriting
-the `default` user group. The bundled client submits, polls and downloads
-in one command. [Python client](../scripts/speak.py)
+`POST https://llm.55aaseclab.com/v1/tasks/cosyvoice3` with a 55AA API key
+from the `audio` group. The bundled client submits, polls and downloads in
+one command. [Python client](../scripts/speak.py)
 
 The gateway charges ¥1 per 10,000 Unicode characters of `input` at
 acceptance and refunds terminal failures. Reference audio, the reference
@@ -83,16 +82,16 @@ locally as needed.
 | HTTP status | What to check |
 | --- | --- |
 | `400` | Invalid request, fields, voice, recording format, speed, or text length. Correct the input before retrying. |
-| `401` / `403` | Gateway credential and model access. Reuse the authorized gateway configuration. |
+| `401` / `403` | Check the 55AA API key and confirm it belongs to the `audio` group. |
 | `404` | API path, model or task ID. Check which account submitted the task and when its result expired. |
 | `413` | Body size. Check the 1 MiB reference limit and text limits. |
 | `429` | Gateway rate limit or full queue. Office runs one synthesis at a time and accepts up to four waiting tasks. Follow `Retry-After` when present and retry after a delay within a bounded retry budget. |
 | `502` / `503` / `504` | Synthesis failure, upstream unavailable, or timeout. Check service availability or use a shorter segment. A client timeout can leave a request running. |
 
-The Office worker's single-job deadline is 540 seconds. The Python client
-waits up to an hour, including time spent in the queue. If a submission
+The Office worker allows up to 60 minutes in the queue and 15 minutes for
+synthesis. The Python client waits up to 90 minutes. If a submission
 connection drops before returning the ID, check Task Logs before submitting
-again. Reuse the ID for a failed poll or download.
+again. Reuse the ID after a client timeout, failed poll, or failed download.
 
 ## Capability coverage
 
