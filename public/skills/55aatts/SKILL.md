@@ -1,49 +1,62 @@
 ---
 name: 55aatts
-description: Turn text into spoken narration, voice-over, or a WAV file through the 55AA gateway's CosyVoice3 model. Use for Chinese or English speech, including narration for videos and slides.
+description: Generate Chinese or English narration, voice-over, and WAV speech from text using CosyVoice 3 through the 55AA gateway. Use for video, slides, demos, and standalone spoken audio.
 ---
 
 # 55AA text to speech
 
-Use model `cosyvoice3` at `POST https://llm.55aaseclab.com/v1/audio/speech`.
-Choose `demo` by default or `demo-alt` when the user requests the alternate
-voice. Put the words to speak in `input`. Put delivery directions, such as
-a calm pace or a conversational tone, in the optional `instructions` field.
-Use these two voices and send text only. Save the response as 24 kHz mono WAV.
+Use `cosyvoice3` at `POST https://llm.55aaseclab.com/v1/audio/speech`.
+The gateway returns 24 kHz mono PCM WAV. Read the references for the current
+task and preserve their relative paths when installing the skill.
 
-## Synthesize
+- [Speech API](references/speech-api.md) covers parameters, errors, and features.
+- [Prompting](references/prompting.md) covers delivery and long scripts.
+- [Sample prompts](references/sample-prompts.md) provides ready-to-use recipes.
 
-Use [scripts/speak.py](scripts/speak.py) with Python 3.9 or later. Save the
-user's text in a UTF-8 file. Each call accepts one piece of up to 1,000 Unicode
-scalar values. Keep wording and punctuation intact when the user supplies
-a script.
+## 0. Locate the 55AA API key
+
+Run [speak.py](scripts/speak.py) with Python 3.9 or later. It checks
+`AA55_API_KEY`, `55AA_API_KEY`, then gateway-specific Codex, OpenCode, and
+Claude Code configurations, in that order. Codex TOML discovery requires
+Python 3.11 or later. An injected `paseo-local` placeholder cannot authorize
+the speech API. If discovery fails, ask the user to set an existing gateway
+key in their local environment. Keep the key out of chat, commands, and logs.
+
+## 1. Prepare the script and choose a voice
+
+Save the spoken words as UTF-8 text. Preserve supplied wording and punctuation.
+Use `demo` as the default or `demo-alt` for the second reference voice. When
+voice choice matters, audition the same short passage with each voice, in order.
+Use optional delivery instructions for tone, pacing, and emphasis.
+
+## 2. Generate one WAV
+
+Run from the installed skill directory or use the absolute path to
+`scripts/speak.py`. Choose a new output path for each take.
 
 ```bash
-python3 /path/to/55aatts/scripts/speak.py narration.txt voice.wav \
-  --voice demo --instructions "Read clearly at a steady pace."
+python3 scripts/speak.py narration.txt output/voice.wav \
+  --voice demo --instructions "Use a calm, conversational delivery."
 ```
 
-Omit `--instructions` when no delivery direction is needed. The command
-reports the saved path and measured audio duration. Use a new output name if
-an asset already exists.
+Each request accepts up to 1,000 Unicode characters of script and 300 of
+instructions. Omit `--instructions` for the voice's default delivery. If the
+specific feature requires an upload, cloning a custom voice, separation, or
+voice design, check the capability table before making a request.
 
-The script checks `AA55_API_KEY` and `55AA_API_KEY`, then the gateway-specific
-Codex, OpenCode, and Claude Code configurations. Python 3.11 or later is
-required for automatic Codex TOML discovery. For other tools, reuse a
-credential from a configuration explicitly tied to
-`https://llm.55aaseclab.com` by providing it in the local environment.
-Keep credentials out of chat, commands, and output. If the current
-tool contains only an injected Paseo placeholder or has no usable 55AA
-credential, ask the user to set `AA55_API_KEY` locally.
+## 3. Generate longer narration in order
 
-## Produce longer narration
+Split at scene or paragraph boundaries. Split oversized paragraphs at complete
+sentences. Use the same voice and delivery instructions for each segment.
+Send one request at a time and save each WAV separately. For a busy worker,
+honor the indicated delay when available and use bounded retries. Check the
+error before resubmitting if a connection timed out.
 
-- Break the script at paragraph or scene boundaries. Split any oversized
-  paragraph at sentence boundaries. Keep the voice and directions consistent.
-- Send one request at a time and validate each WAV before continuing. If the
-  service returns HTTP 429, wait for any `Retry-After` interval and retry
-  once the previous request has finished.
-- For video, use the WAV durations to place scene cuts and subtitle spans.
-  Accumulate the exact WAV frame counts at 24 kHz and include any intentional
-  silence between clips. Keep the segment files or concatenate them in order
-  as the project requires.
+## 4. Verify and hand over the result
+
+The script checks that the WAV is readable, complete, and contains nonempty
+24 kHz mono audio. Listen for omissions, pronunciation, and consistent delivery
+when playback is available. Use new filenames to regenerate individual takes.
+For videos, align each scene and subtitle cue using the generated audio and
+count any inserted silence. Report the saved paths, selected voice, and
+measured durations. Use the requested workspace path for final assets.
