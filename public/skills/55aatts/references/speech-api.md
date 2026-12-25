@@ -1,9 +1,9 @@
 # 55AA Speech API
 
-Send JSON to \`POST /v1/tasks/cosyvoice3\`. Standalone requests go to
-\`https://llm.55aaseclab.com\` with an \`audio\`-group key. The bundled
+Send JSON to `POST /v1/tasks/cosyvoice3`. Standalone requests go to
+`https://llm.55aaseclab.com` with an `audio`-group key. The bundled
 client automatically uses the trusted proxy when it runs inside a
-managed Paseo workspace. Run \`speak.py --check\` to check audio access.
+managed Paseo workspace. Run `speak.py --check` to check audio access.
 [Python client](../scripts/speak.py)
 
 The gateway charges ¥1 per 10,000 Unicode characters of `input` at

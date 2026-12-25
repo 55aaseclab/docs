@@ -2,6 +2,7 @@
 """Check 55AA image model access or send a scoped image request."""
 
 import argparse
+import base64
 import json
 import os
 from pathlib import Path
@@ -178,12 +179,15 @@ def main():
     parser.add_argument("--image", type=Path, action="append", default=[], help="Input image for an edit")
     parser.add_argument("--mask", type=Path, help="Optional mask for an edit")
     parser.add_argument("--field", action="append", default=[], help="Edit field in name=value form")
+    parser.add_argument("--output", type=Path, help="Save a single image to a new file")
     args = parser.parse_args()
 
     if sum((args.check, args.generate is not None, args.edit)) != 1:
         parser.error("Select one of --check, --generate, or --edit.")
     if not args.edit and (args.image or args.mask or args.field):
         parser.error("Image, mask, and field apply to edits.")
+    if args.check and args.output:
+        parser.error("Output applies to generation and edit requests.")
     if not shutil.which("curl"):
         parser.exit(1, "Install curl to use 55aaimagegen.\n")
     try:
@@ -191,6 +195,8 @@ def main():
         if args.check:
             check_gateway(gateway, args.model)
             return
+        if args.output and args.output.exists():
+            raise ValueError("Choose a new output file.")
         if args.generate:
             if not args.generate.is_file():
                 raise ValueError("Choose a readable generation JSON file.")
@@ -216,9 +222,26 @@ def main():
             document = json.loads(response)
         except ValueError:
             raise ValueError("The gateway returned unreadable image data.") from None
-        if not isinstance(document, dict) or not isinstance(document.get("data"), list):
+        data = document.get("data") if isinstance(document, dict) else None
+        if not isinstance(data, list) or not data:
             raise ValueError("The gateway did not return image data.")
-        sys.stdout.buffer.write(response)
+        if args.output and len(data) != 1:
+            raise ValueError("A single output path requires one returned image.")
+        for item in data:
+            encoded = item.get("b64_json") if isinstance(item, dict) else None
+            if not isinstance(encoded, str) or not encoded:
+                raise ValueError("The gateway returned an empty image.")
+            try:
+                decoded = base64.b64decode(encoded, validate=True)
+            except ValueError:
+                raise ValueError("The gateway returned invalid Base64 image data.") from None
+            if not decoded:
+                raise ValueError("The gateway returned an empty image.")
+        if args.output:
+            with args.output.open("xb") as output:
+                output.write(decoded)
+        else:
+            sys.stdout.buffer.write(response)
     except (OSError, ValueError) as error:
         parser.exit(1, f"{error}\n")
 

@@ -2,7 +2,7 @@
 
 Parameter reference for both image endpoints. The bundled client selects
 the managed Paseo proxy or the public gateway using the environment check.
-The standalone base URL is \`https://llm.55aaseclab.com/v1\`.
+The standalone base URL is `https://llm.55aaseclab.com/v1`.
 [Client and preflight](../SKILL.md#0-check-the-environment)
 
 ## Endpoints

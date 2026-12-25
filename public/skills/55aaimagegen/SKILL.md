@@ -22,51 +22,51 @@ Reference files (read when needed, keep the folder structure on install):
 
 Run the bundled client with Python 3.9+ and curl from the skill directory.
 
-\`\`\`bash
+```bash
 python3 scripts/image-request.py --check
-\`\`\`
+```
 
-The client uses the managed Paseo identity when \`AA55_API_KEY\` is
-\`paseo-local\` and \`AA55_GATEWAY_BASE_URL\` is exactly
-\`http://127.0.0.1:6769\`. In a standalone environment it uses the public
-55AA gateway. It checks \`AA55_API_KEY\`, \`55AA_API_KEY\`, then Codex (Python
+The client uses the managed Paseo identity when `AA55_API_KEY` is
+`paseo-local` and `AA55_GATEWAY_BASE_URL` is exactly
+`http://127.0.0.1:6769`. In a standalone environment it uses the public
+55AA gateway. It checks `AA55_API_KEY`, `55AA_API_KEY`, then Codex (Python
 3.11+), OpenCode, and Claude Code configurations tied to that gateway.
 For WorkBuddy and other agents, set a 55AA key in your local environment.
 Keep credentials out of conversation and command arguments. Pass
-\`--model\` to check a specific model. The check queries model access
+`--model` to check a specific model. The check queries model access
 without generating an image.
 
 ## 1. Generate
 
 Write a JSON file with the requested model, prompt, and settings. Use the
-bundled client to submit it and decode the base64 image to a new file.
+bundled client to submit it and save the decoded image to a new file.
 
-\`\`\`bash
+```bash
 mkdir -p output/imagegen
 python3 scripts/image-request.py --generate request.json \
-  | python3 -c 'import base64,json,sys; data=json.load(sys.stdin)["data"]; open(sys.argv[1],"xb").write(base64.b64decode(data[0]["b64_json"]))' output/imagegen/draft.png
-\`\`\`
+  --output output/imagegen/draft.png
+```
 
-Example \`request.json\`:
+Example `request.json`:
 
-\`\`\`json
+```json
 {"model":"gpt-image-2","prompt":"A rainy city street at dusk","size":"1536x1024"}
-\`\`\`
+```
 
 ## 2. Edit (image + instruction)
 
-\`\`\`bash
+```bash
 mkdir -p output/imagegen
 python3 scripts/image-request.py --edit --model gpt-image-2 \
   --field 'prompt=Keep the framing and change the sky to blue hour.' \
-  --image input.png \
-  | python3 -c 'import base64,json,sys; data=json.load(sys.stdin)["data"]; open(sys.argv[1],"xb").write(base64.b64decode(data[0]["b64_json"]))' output/imagegen/edit.png
-\`\`\`
+  --image input.png --output output/imagegen/edit.png
+```
 
-Repeat \`--image\` for up to 16 inputs under 50 MB each and use
-\`--mask PATH\` for a mask if needed. Use \`--field name=value\` for
+Repeat `--image` for up to 16 inputs under 50 MB each and use
+`--mask PATH` for a mask if needed. Use `--field name=value` for
 additional multipart options. Select an output filename matching the
-requested format. For multiple outputs, save every image in \`data\`.
+requested format. For multiple outputs, omit `--output` to receive JSON and
+decode each `data[].b64_json` before creating its output file.
 [Image API parameters](references/image-api.md)
 
 ## 3. Decision tree

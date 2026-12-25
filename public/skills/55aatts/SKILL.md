@@ -5,7 +5,7 @@ description: Generate Chinese or English narration, voice-over, and WAV speech u
 
 # 55AA text to speech
 
-Submit a speech task through the 55AA gateway with \`POST /v1/tasks/cosyvoice3\`.
+Submit a speech task through the 55AA gateway with `POST /v1/tasks/cosyvoice3`.
 When the job completes, download its 24 kHz mono PCM WAV. Read the references
 for the current task and preserve their relative paths when installing the skill.
 
@@ -19,16 +19,16 @@ Use Python 3.9 or later. Run this check in the current agent session before
 submitting narration. It queries access to CosyVoice 3 without sending or
 billing a speech task.
 
-\`\`\`bash
+```bash
 python3 scripts/speak.py --check
-\`\`\`
+```
 
-The managed Paseo workspace supplies \`AA55_API_KEY=paseo-local\` and
-\`AA55_GATEWAY_BASE_URL=http://127.0.0.1:6769\`. With that pair, the script
+The managed Paseo workspace supplies `AA55_API_KEY=paseo-local` and
+`AA55_GATEWAY_BASE_URL=http://127.0.0.1:6769`. With that pair, the script
 uses the workspace identity and the account's audio permissions.
 
-For standalone use, create a 55AA key in the \`audio\` group and set
-\`AA55_API_KEY\` locally. The client checks \`AA55_API_KEY\`, \`55AA_API_KEY\`,
+For standalone use, create a 55AA key in the `audio` group and set
+`AA55_API_KEY` locally. The client checks `AA55_API_KEY`, `55AA_API_KEY`,
 then 55AA configurations for Codex, OpenCode, and Claude Code. Codex TOML
 discovery requires Python 3.11 or later. Keep keys out of chat and logs.
 

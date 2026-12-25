@@ -15,13 +15,13 @@ Run the bundled tool check before creating a project. It detects the
 managed Paseo environment and checks the local commands used for rendering
 and verification.
 
-\`\`\`bash
+```bash
 python3 scripts/check-environment.py
-\`\`\`
+```
 
-For narration to be generated, locate the installed \`55aatts\` client and
-pass \`--speech /path/to/55aatts/scripts/speak.py\`. If the brief calls for
-new generated images, pass \`--image /path/to/55aaimagegen/scripts/image-request.py\`.
+For narration to be generated, locate the installed `55aatts` client and
+pass `--speech /path/to/55aatts/scripts/speak.py`. If the brief calls for
+new generated images, pass `--image /path/to/55aaimagegen/scripts/image-request.py`.
 Each check uses the current session and creates no billable tasks. Audio
 already provided as a file only needs local media tools. If the narration
 check fails, report the specific blocker before promising a narrated
